@@ -11,15 +11,21 @@ One paragraph. What the owner gets when this is done.
 - Out: ...
 
 ## Files allowed
-List every file or folder the implementer may create or edit. Anything else is off limits.
+Machine-read by the driver: one path per bullet, path first. A trailing `/` allows a
+folder, `*` is a glob. Anything else is off limits.
 - src/...
 - api/...
+
+## Sources for facts
+Every URL, date, number, name or contact detail the worker must write, and the file it comes from.
+- ...
 
 ## Acceptance checks
 Each line must be verifiable by a command or a browser observation.
 Prefix browser-only checks with `[visual]`.
 - [ ] `npm run build` exits 0
-- [ ] `npm run lint` adds no new errors (known errors in src/SpotlightReveal.jsx are ignored)
+- [ ] `npm run lint` exits 0
+- [ ] `npm test` exits 0
 - [ ] ...
 - [ ] [visual] ...
 

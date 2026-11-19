@@ -1,6 +1,6 @@
 # Plan — <task-id>
 
-Router: GPT 6.1 Sol, effort low
+Written by: lead | Router (GPT 6.1 Sol, effort low)
 Risk level: S | M | L
 Reason: one line citing the rule from docs/codex-workflow.md section 2
 

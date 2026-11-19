@@ -1,7 +1,7 @@
 # Review — <task-id>
 
 Gate: Luna max | Sol high | Sol xhigh
-Diff hash reviewed: <hash> (matches evidence.md: yes | no -> tests re-run)
+Reviewed: task.diff, tree <id from the latest '## Driver scope check'>
 
 ## Findings
 | # | file:line | Severity | Finding | Fix |
@@ -14,8 +14,11 @@ Severity: blocker (must fix before accept) / should-fix (fix now if 10 lines or 
 ## Fixed in place by the gate
 - #2 removed unused import (1 line)
 
-## Sent back to implementer (one round trip max)
+## Sent back to the lead (blockers too large to fix in place)
 - #1 with the fix above
+
+## Scope
+- Paths outside `Files allowed`: none | reverted <path> | kept <path> because ...
 
 ## Level L checklist (fill only for level L)
 - [ ] No secret reaches client code (grep for SUPABASE_, GEMINI_ under src/)

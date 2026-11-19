@@ -12,10 +12,10 @@ Every passed check must point to a line in evidence.md. No reference means not p
 - [ ] 429 after 6th request within 10 min -> NOT VERIFIED (reason)
 
 ## Files changed
-Paste `git diff --stat` verbatim.
+Paste `task-files.txt` verbatim (this task's changes only).
 
 ```
-<git diff --stat>
+<task-files.txt>
 ```
 
 ## Decisions made without asking
