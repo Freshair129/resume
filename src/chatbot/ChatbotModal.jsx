@@ -41,7 +41,7 @@ const ChatbotModal = ({ onClose, messages, isLoading, onSendMessage }) => {
     };
 
     return (
-        <div role="dialog" aria-labelledby="chatbot-title" className="fixed bottom-6 right-6 z-50 w-[380px] h-[600px] max-h-[80vh] bg-white rounded-3xl shadow-2xl flex flex-col animate-in slide-in-from-bottom-8 duration-300 border border-slate-200">
+        <div role="dialog" aria-labelledby="chatbot-title" className="fixed bottom-6 right-4 sm:right-6 z-50 w-[calc(100vw-2rem)] sm:w-[380px] h-[600px] max-h-[80vh] bg-white rounded-3xl shadow-2xl flex flex-col animate-in slide-in-from-bottom-8 duration-300 border border-slate-200">
             {/* Header */}
             <div className="bg-gradient-to-r from-blue-600 to-indigo-600 text-white p-4 rounded-t-3xl flex items-center justify-between">
                 <div className="flex items-center gap-3">
