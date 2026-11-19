@@ -1,10 +1,10 @@
-import { createHash } from 'node:crypto';
 import { getSupabaseAdmin } from './_lib/supabase.js';
+import { clientKey, createRateLimiter } from './_lib/rateLimit.js';
 import { isUuid, upsertVisitor } from './_lib/visitorData.js';
 
 const RATE_LIMIT = 5;
 const RATE_WINDOW_MS = 10 * 60 * 1000;
-const submissionsByIpHash = new Map();
+const leadLimiter = createRateLimiter({ limit: RATE_LIMIT, windowMs: RATE_WINDOW_MS });
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 const json = (data, status = 200) => new Response(JSON.stringify(data), {
@@ -21,29 +21,6 @@ function readField(body, name, maxLength, required = false) {
   if (required && !value) return { error: `${name} is required.` };
   if (value.length > maxLength) return { error: `${name} must be ${maxLength} characters or fewer.` };
   return { value: value || null };
-}
-
-function getRateLimitKey(request) {
-  const forwardedFor = request.headers.get('x-forwarded-for');
-  const ip = forwardedFor?.split(',')[0]?.trim()
-    || request.headers.get('x-real-ip')?.trim()
-    || 'unknown';
-  return createHash('sha256').update(ip).digest('hex');
-}
-
-function isRateLimited(key, now = Date.now()) {
-  for (const [storedKey, timestamps] of submissionsByIpHash) {
-    const active = timestamps.filter((timestamp) => now - timestamp < RATE_WINDOW_MS);
-    if (active.length) submissionsByIpHash.set(storedKey, active);
-    else submissionsByIpHash.delete(storedKey);
-  }
-
-  const timestamps = submissionsByIpHash.get(key) || [];
-  if (timestamps.length >= RATE_LIMIT) return true;
-
-  timestamps.push(now);
-  submissionsByIpHash.set(key, timestamps);
-  return false;
 }
 
 export async function POST(request) {
@@ -80,8 +57,16 @@ export async function POST(request) {
 
   const supabase = getSupabaseAdmin();
   if (!supabase) return json({ error: 'Lead storage is not configured on the server.' }, 503);
-  if (isRateLimited(getRateLimitKey(request))) {
-    return json({ error: 'Too many submissions. Please try again in 10 minutes.' }, 429);
+  const rateLimit = leadLimiter.check(clientKey(request));
+  if (rateLimit.limited) {
+    return new Response(JSON.stringify({ error: 'Too many submissions. Please try again in 10 minutes.' }), {
+      status: 429,
+      headers: {
+        'Content-Type': 'application/json; charset=utf-8',
+        'Cache-Control': 'no-store',
+        'Retry-After': String(rateLimit.retryAfterSeconds),
+      },
+    });
   }
 
   const visitor = body.visitor && typeof body.visitor === 'object' ? body.visitor : {};

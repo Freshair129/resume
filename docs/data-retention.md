@@ -13,6 +13,7 @@ When Supabase is configured, the site stores:
 The Supabase service-role key is used only in server functions. The browser receives no Supabase key and cannot access the visitor tables. Do Not Track prevents analytics events and chat logging. A lead submitted through the contact form is still saved because the visitor explicitly submitted contact details.
 
 The application does not write IP addresses to Supabase or its own files. The lead rate limiter keeps only a SHA-256 hash of the request IP in function memory for up to 10 minutes.
+The chat endpoint uses the same in-memory hashed-IP limiter at 20 messages per 10 minutes; limiter data is held only in function memory and nothing is stored.
 
 ## Retention and deletion
 

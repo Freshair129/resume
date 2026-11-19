@@ -4,11 +4,13 @@
 import { resumeContext, systemPrompt } from '../src/chatbot/chatbotContext.js';
 import { getSupabaseAdmin } from './_lib/supabase.js';
 import { isUuid, upsertVisitor } from './_lib/visitorData.js';
+import { clientKey, createRateLimiter } from './_lib/rateLimit.js';
 
 const MODEL = process.env.GEMINI_MODEL || 'gemini-2.5-flash';
 const MAX_MESSAGE_CHARS = 2000;
 const MAX_HISTORY_TURNS = 20;
-const UUID_PATTERN = /^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
+const MAX_HISTORY_CHARS = 12000;
+const chatLimiter = createRateLimiter({ limit: 20, windowMs: 10 * 60 * 1000 });
 
 const json = (data, status = 200) =>
   new Response(JSON.stringify(data), {
@@ -22,11 +24,11 @@ export function GET() {
 
 async function logChatExchange(body, userMessage, assistantMessage) {
   const supabase = getSupabaseAdmin();
-  if (!supabase || body?.dnt === true) return;
+  if (!supabase) return;
 
   const visitor = body?.visitor && typeof body.visitor === 'object' ? body.visitor : {};
   const conversationId = body?.conversationId;
-  if (!isUuid(visitor.id) || typeof conversationId !== 'string' || !UUID_PATTERN.test(conversationId)) return;
+  if (!isUuid(visitor.id) || !isUuid(conversationId)) return;
 
   await upsertVisitor(supabase, visitor);
 
@@ -65,6 +67,18 @@ export async function POST(request) {
   if (!message) return json({ error: 'message is required.' }, 400);
   if (message.length > MAX_MESSAGE_CHARS) return json({ error: 'message is too long.' }, 413);
 
+  const rateLimit = chatLimiter.check(clientKey(request));
+  if (rateLimit.limited) {
+    return new Response(JSON.stringify({ error: 'Too many messages. Please try again later.' }), {
+      status: 429,
+      headers: {
+        'Content-Type': 'application/json; charset=utf-8',
+        'Cache-Control': 'no-store',
+        'Retry-After': String(rateLimit.retryAfterSeconds),
+      },
+    });
+  }
+
   const history = Array.isArray(body.history) ? body.history.slice(-MAX_HISTORY_TURNS) : [];
   const contents = [];
   for (const turn of history) {
@@ -74,34 +88,54 @@ export async function POST(request) {
       parts: [{ text: turn.content.slice(0, MAX_MESSAGE_CHARS) }],
     });
   }
+  let historyChars = contents.reduce((total, turn) => total + turn.parts[0].text.length, 0);
+  while (contents.length && historyChars > MAX_HISTORY_CHARS) {
+    historyChars -= contents.shift().parts[0].text.length;
+  }
   // Gemini requires the first turn to come from the user.
   while (contents.length && contents[0].role !== 'user') contents.shift();
   contents.push({ role: 'user', parts: [{ text: message }] });
 
-  const upstream = await fetch(
-    `https://generativelanguage.googleapis.com/v1beta/models/${MODEL}:generateContent`,
-    {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json', 'x-goog-api-key': apiKey },
-      body: JSON.stringify({
-        system_instruction: {
-          parts: [{ text: `${systemPrompt}\n\nContext:\n${JSON.stringify(resumeContext)}` }],
-        },
-        contents,
-        generationConfig: { temperature: 0.7, maxOutputTokens: 1024 },
-      }),
-    },
-  );
+  let upstream;
+  try {
+    upstream = await fetch(
+      `https://generativelanguage.googleapis.com/v1beta/models/${MODEL}:generateContent`,
+      {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'x-goog-api-key': apiKey },
+        body: JSON.stringify({
+          system_instruction: {
+            parts: [{ text: `${systemPrompt}\n\nContext:\n${JSON.stringify(resumeContext)}` }],
+          },
+          contents,
+          generationConfig: { temperature: 0.7, maxOutputTokens: 1024 },
+        }),
+        signal: AbortSignal.timeout(20000),
+      },
+    );
 
-  if (!upstream.ok) {
-    const detail = await upstream.text().catch(() => '');
-    console.error('Gemini upstream error', upstream.status, detail.slice(0, 500));
+  } catch (error) {
+    if (error?.name === 'TimeoutError') {
+      return json({ error: 'The assistant timed out. Please try again.' }, 504);
+    }
     return json({ error: 'The assistant is unavailable right now.' }, 502);
   }
 
-  const data = await upstream.json();
-  const candidate = data.candidates?.[0];
-  const text = candidate?.content?.parts?.map((p) => p.text).filter(Boolean).join('');
+  if (!upstream.ok) {
+    console.error('Gemini upstream error', upstream.status);
+    return json({ error: 'The assistant is unavailable right now.' }, 502);
+  }
+
+  let data;
+  let candidate;
+  let text;
+  try {
+    data = await upstream.json();
+    candidate = data.candidates?.[0];
+    text = candidate?.content?.parts?.map((p) => p.text).filter(Boolean).join('');
+  } catch {
+    return json({ error: 'The assistant is unavailable right now.' }, 502);
+  }
   if (text) {
     if (body?.dnt !== true && request.headers.get('dnt') !== '1') {
       try {
