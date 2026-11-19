@@ -5,7 +5,7 @@ import { profile } from '../data/profile';
 
 const PERSON_NAME = {
   th: 'พรพล ธนสุวรรณธาร (บอส)',
-  en: 'Pornpon Thanasuwanthat (Boss)',
+  en: 'Pornpon Thanasuwannatarn (Boss)',
 };
 
 const PAGE_META = {

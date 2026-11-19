@@ -41,7 +41,7 @@ const ChatbotModal = ({ onClose, messages, isLoading, onSendMessage }) => {
     };
 
     return (
-        <div role="dialog" aria-labelledby="eva-chat-title" className="fixed bottom-6 right-6 z-50 w-[380px] h-[600px] max-h-[80vh] bg-white rounded-3xl shadow-2xl flex flex-col animate-in slide-in-from-bottom-8 duration-300 border border-slate-200">
+        <div role="dialog" aria-labelledby="chatbot-title" className="fixed bottom-6 right-6 z-50 w-[380px] h-[600px] max-h-[80vh] bg-white rounded-3xl shadow-2xl flex flex-col animate-in slide-in-from-bottom-8 duration-300 border border-slate-200">
             {/* Header */}
             <div className="bg-gradient-to-r from-blue-600 to-indigo-600 text-white p-4 rounded-t-3xl flex items-center justify-between">
                 <div className="flex items-center gap-3">
@@ -49,8 +49,7 @@ const ChatbotModal = ({ onClose, messages, isLoading, onSendMessage }) => {
                         <Bot size={24} />
                     </div>
                     <div>
-                        <h2 id="eva-chat-title" className="font-bold text-lg">EVA (อีวา)</h2>
-                        <p className="text-xs text-white/80">Digital Soul & AI Partner</p>
+                        <h2 id="chatbot-title" className="font-bold text-lg">{t.chatbot?.title || 'ผู้ช่วย AI ของบอส'}</h2>
                     </div>
                 </div>
                 <div className="flex items-center gap-2">

@@ -17,6 +17,7 @@ import { usePageMeta } from './lib/seo';
 import { isDoNotTrackEnabled } from './lib/visitor';
 import { resumeVariants } from './data/resumeVariants';
 import { profile, SITE_VARIANT } from './data/profile';
+import { contact } from './data/contact';
 import { Reveal, RevealGroup, RevealItem } from './MotionPrimitives';
 import SpotlightReveal from './SpotlightReveal';
 import { staggerContainer, staggerItem, pageTransition, hoverLift, tapPress } from './motion-variants';
@@ -37,6 +38,7 @@ const ProjectsSection = lazy(() => import('./ProjectsSection'));
 const PresentationSection = lazy(() => import('./PresentationSection'));
 const ValueSection = lazy(() => import('./ValueSection'));
 const CaseStudies = lazy(() => import('./CaseStudies'));
+const NotFound = lazy(() => import('./NotFound'));
 
 const RESUME_VARIANT = SITE_VARIANT;
 const TRACKED_SECTIONS = ['value', 'case-studies', 'skills', 'experience', 'projects', 'contact'];
@@ -432,9 +434,10 @@ const MainPortfolio = () => {
           <div className="space-y-8">
             <h2 className="text-2xl md:text-4xl font-black leading-tight text-center md:text-left">{t.resume.contact}</h2>
             <div className="space-y-4">
-              <a href="tel:0931840662" className="flex items-center gap-4 text-xl hover:text-blue-400 transition-colors"><Phone /> 093-184-0662</a>
-              <a href="tel:0909730775" className="flex items-center gap-4 text-xl hover:text-blue-400 transition-colors"><Phone /> 090-973-0775</a>
-              <a href="mailto:suanranger129@gmail.com" className="flex items-center gap-4 text-xl hover:text-blue-400 transition-colors"><Mail /> suanranger129@gmail.com</a>
+              {contact.phones.map(({ display, tel }) => (
+                <a key={tel} href={`tel:${tel}`} className="flex items-center gap-4 text-xl hover:text-blue-400 transition-colors"><Phone /> {display}</a>
+              ))}
+              <a href={`mailto:${contact.email}`} className="flex items-center gap-4 text-xl hover:text-blue-400 transition-colors"><Mail /> {contact.email}</a>
               <p className="flex items-center gap-4 text-xl text-slate-400"><MapPin /> {t.resume.location}</p>
             </div>
           </div>
@@ -470,6 +473,7 @@ const AnimatedRoutes = () => {
         <Route path="/portfolio" element={<Page><Portfolio /></Page>} />
         <Route path="/gallery" element={<Page><Gallery /></Page>} />
         <Route path="/demo" element={<Page><ProjectDemo /></Page>} />
+        <Route path="*" element={<Page><NotFound /></Page>} />
       </Routes>
     </AnimatePresence>
   );

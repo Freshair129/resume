@@ -8,6 +8,7 @@ import { resumeVariants, allExperiences } from './data/resumeVariants';
 import { RevealGroup, RevealItem } from './MotionPrimitives';
 import { tapPress } from './motion-variants';
 import { trackEvent } from './lib/track';
+import { contact } from './data/contact';
 
 const Resume = () => {
     const { t, language } = useLanguage();
@@ -144,9 +145,10 @@ const Resume = () => {
                             </h2>
                             <div className="space-y-2 text-sm text-[#cbd5e1]">
                                 <div className="space-y-2 text-sm text-[#cbd5e1]">
-                                    <p className="flex items-center gap-2"><Phone size={14} className="text-[#64748b]" /> 093-184-0662</p>
-                                    <p className="flex items-center gap-2"><Phone size={14} className="text-[#64748b]" /> 090-973-0775</p>
-                                    <p className="flex items-center gap-2"><Mail size={14} className="text-[#64748b]" /> suanranger129@gmail.com</p>
+                                    {contact.phones.map(({ display, tel }) => (
+                                        <p key={tel} className="flex items-center gap-2"><Phone size={14} className="text-[#64748b]" /> {display}</p>
+                                    ))}
+                                    <p className="flex items-center gap-2"><Mail size={14} className="text-[#64748b]" /> {contact.email}</p>
                                     <p className="flex items-center gap-2"><MapPin size={14} className="text-[#64748b]" /> {t.resume.location}</p>
                                 </div>
                             </div>

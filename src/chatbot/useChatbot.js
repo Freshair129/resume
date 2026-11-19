@@ -5,8 +5,8 @@ import { trackEvent } from '../lib/track';
 
 function saveDeclaredIdentity(name, company) {
     try {
-        sessionStorage.setItem('eva_user_name', name);
-        sessionStorage.setItem('eva_user_company', company);
+        sessionStorage.setItem('pp_user_name', name);
+        sessionStorage.setItem('pp_user_company', company);
     } catch {
         // Chat should remain usable when browser storage is unavailable.
     }
@@ -15,8 +15,8 @@ function saveDeclaredIdentity(name, company) {
 function readDeclaredIdentity() {
     try {
         return {
-            name: sessionStorage.getItem('eva_user_name'),
-            company: sessionStorage.getItem('eva_user_company'),
+            name: sessionStorage.getItem('pp_user_name'),
+            company: sessionStorage.getItem('pp_user_company'),
         };
     } catch {
         return { name: null, company: null };
@@ -36,7 +36,7 @@ export function useChatbot() {
             setMessages([{
                 id: Date.now(),
                 role: 'bot',
-                content: t.chatbot?.welcomeMessage || 'สวัสดีครับ! ผมคือ AI Assistant ของบอสครับ ยินดีที่ได้รู้จักนะครับ! รบกวนแจ้งชื่อของคุณและบริษัทให้ผมทราบนิดนึงได้ไหมครับ? ผมจะได้ดึงข้อมูลและเตรียมคำตอบที่เหมาะกับคุณที่สุดให้ครับ 😊'
+                content: t.chatbot?.welcomeMessage || 'สวัสดีครับ ผมคือผู้ช่วย AI ของบอส ช่วยตอบคำถามเรื่องประสบการณ์ ทักษะ และผลงานได้ครับ'
             }]);
         }
     }, [messages.length, t.chatbot]);

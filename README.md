@@ -1,16 +1,59 @@
-# React + Vite
+# Resume portfolio
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+This repository contains the bilingual Thai and English portfolio and resume site for Pornpon Thanasuwannatarn (Boss), built for HR teams and hiring managers. It presents profile information, work history, selected projects, and contact options.
 
-Currently, two official plugins are available:
+## Stack
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+- React 19 and Vite 7
+- Tailwind CSS 4
+- Vercel for deployment and serverless functions
+- Supabase for visitor and contact data when configured
 
-## React Compiler
+## Local setup
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+Use Node.js 22. Copy `.env.example` to `.env` and fill in the server-side values needed for local API development. Keep `.env` private and do not commit it.
 
-## Expanding the ESLint configuration
+```sh
+npm install
+npm run dev
+npm run build
+npm run lint
+npm test
+npm run images:optimize
+```
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+## Environment variables
+
+Set values in `.env` for local development or in the deployment environment. This list names variables and their purpose; it contains no credentials.
+
+| Variable | Purpose |
+| --- | --- |
+| `GEMINI_API_KEY` | Server-side key for the chatbot. |
+| `GEMINI_MODEL` | Optional chatbot model override. |
+| `SUPABASE_URL` | Supabase project URL for server-side visitor data. |
+| `SUPABASE_SERVICE_ROLE_KEY` | Server-side service-role access for visitor data. |
+| `VITE_CHAT_API_URL` | Optional chatbot endpoint override. |
+
+Get a Gemini API key from [Google AI Studio](https://aistudio.google.com/app/apikey). Create a Supabase project at [supabase.com](https://supabase.com).
+
+## Project structure
+
+- `src/` — React application, pages, and bilingual content.
+- `api/` — serverless API handlers and server-side shared code.
+- `supabase/` — database migrations.
+- `scripts/` — repository scripts, including image optimization.
+- `docs/` — project workflow and data-retention documentation.
+- `.codex/` — task driver scripts.
+- `.tasks/` — task briefs, plans, and handoff evidence.
+
+## Deployment
+
+The site is deployed on Vercel at [the production URL](https://resume-ecru-five-15.vercel.app). The GitHub repository is [Freshair129/resume](https://github.com/Freshair129/resume).
+
+## Visitor data and privacy
+
+When configured, the site stores visitor-provided details, chat messages, and contact form submissions as described in the [data-retention policy](docs/data-retention.md). The application does not write IP addresses to Supabase or its own files.
+
+## Working with agents
+
+Read the repository rules in [AGENTS.md](AGENTS.md) and the role and task process in [docs/codex-workflow.md](docs/codex-workflow.md).

@@ -1,15 +1,13 @@
 /**
  * Chatbot Service
  *
- * 1. EVA backend (optional) — used only when VITE_USE_EVA_BACKEND=true and a URL is set.
- * 2. /api/chat — Vercel Function that holds the Gemini key server-side (see api/chat.js).
+ * Sends requests to /api/chat — the Vercel Function that holds the Gemini key
+ * server-side (see api/chat.js). VITE_CHAT_API_URL may override the endpoint.
  *
  * The browser never sees an API key.
  */
 import { getConversationId, getSource, getVisitorId, isDoNotTrackEnabled } from '../lib/visitor';
 
-const EVA_API_URL = import.meta.env.VITE_EVA_API_URL || '';
-const USE_EVA_BACKEND = import.meta.env.VITE_USE_EVA_BACKEND === 'true' && Boolean(EVA_API_URL);
 const CHAT_API_URL = import.meta.env.VITE_CHAT_API_URL || '/api/chat';
 
 const FALLBACK_BY_REASON = {
@@ -18,38 +16,7 @@ const FALLBACK_BY_REASON = {
 };
 
 export async function sendMessage(userMessage, conversationHistory = [], identity = {}) {
-    if (USE_EVA_BACKEND) {
-        try {
-            const reply = await sendMessageEva(userMessage);
-            if (reply) return reply;
-        } catch (error) {
-            console.error('EVA API error, falling back to /api/chat:', error);
-        }
-    }
-
     return sendMessageServer(userMessage, conversationHistory, identity);
-}
-
-async function sendMessageEva(userMessage) {
-    const conversationId = sessionStorage.getItem('eva_conversation_id');
-    const userName = sessionStorage.getItem('eva_user_name');
-    const userCompany = sessionStorage.getItem('eva_user_company');
-    const source = new URLSearchParams(window.location.search).get('ref') || 'General Visitor';
-
-    const response = await fetch(EVA_API_URL, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-            message: userMessage,
-            conversation_id: conversationId || null,
-            metadata: { source, user_name: userName, user_company: userCompany },
-        }),
-    });
-    if (!response.ok) throw new Error(`EVA API request failed: ${response.status}`);
-
-    const data = await response.json();
-    if (data.conversation_id) sessionStorage.setItem('eva_conversation_id', data.conversation_id);
-    return data.response;
 }
 
 async function sendMessageServer(userMessage, conversationHistory, identity) {

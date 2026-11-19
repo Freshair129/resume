@@ -4,7 +4,7 @@ import { useLanguage } from '../LanguageContext';
 import ChatbotModal from './ChatbotModal';
 import { useState, useEffect, useRef } from 'react';
 
-const HINT_DISMISSED_KEY = 'eva_hint_dismissed';
+const HINT_DISMISSED_KEY = 'pp_chat_hint_dismissed';
 const HINT_SHOW_AFTER_MS = 6000;
 const HINT_AUTO_HIDE_MS = 9000;
 

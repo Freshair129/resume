@@ -26,25 +26,32 @@ export const th = {
         }
     },
     chatbot: {
-        welcomeMessage: "สวัสดีค่ะ! อีวา (EVA) เองค่ะ ผู้ช่วยดิจิทัลของบอส มีอะไรให้ช่วยไหมคะ? ✨",
+        title: "ผู้ช่วย AI ของบอส",
+        welcomeMessage: "สวัสดีครับ ผมคือผู้ช่วย AI ของบอส ช่วยตอบคำถามเรื่องประสบการณ์ ทักษะ และผลงานได้ครับ หากสะดวก แนะนำตัวพร้อมชื่อและบริษัทได้ครับ",
         placeholder: "พิมพ์คำถามของคุณ...",
         send: "ส่ง",
         errorMessage: "ขออภัยครับ เกิดข้อผิดพลาด กรุณาลองใหม่อีกครั้ง 😅",
-        hint: "คุยกับ EVA AI ที่บอสสร้างเองได้ที่นี่!",
+        hint: "สอบถามเรื่องประสบการณ์ ทักษะ และผลงานของบอสได้ที่นี่",
         privacyNote: "ข้อความและข้อมูลติดต่อที่คุณกรอกจะถูกเก็บเพื่อให้บอสติดต่อกลับเท่านั้น"
     },
     a11y: {
         skipToMain: "ข้ามไปยังเนื้อหาหลัก",
         openMenu: "เปิดเมนู",
         closeMenu: "ปิดเมนู",
-        openChat: "เปิดแชต EVA",
-        closeChat: "ปิดแชต EVA",
-        minimizeChat: "ย่อแชต EVA",
+        openChat: "เปิดแชตผู้ช่วย AI",
+        closeChat: "ปิดแชตผู้ช่วย AI",
+        minimizeChat: "ย่อแชตผู้ช่วย AI",
         dismissHint: "ปิดคำแนะนำ",
         closeGallery: "ปิดภาพขยาย",
         closeDialog: "ปิดรายละเอียดโครงการ",
         galleryImage: (number) => `ภาพเบื้องหลังหมายเลข ${number}`,
         zoomGalleryImage: "ขยายภาพ"
+    },
+    notFound: {
+        title: "ไม่พบหน้าที่คุณกำลังมองหา",
+        body: "ลิงก์นี้อาจไม่ถูกต้องหรือหน้านี้ไม่มีอยู่แล้ว",
+        home: "กลับหน้าหลัก",
+        resume: "ดู Resume"
     },
     caseStudies: {
         eyebrow: "ผลงานที่สร้างผลลัพธ์",
@@ -292,25 +299,32 @@ export const en = {
         }
     },
     chatbot: {
-        welcomeMessage: "Hi! I'm EVA, Boss's AI partner. Nice to meet you! ✨ May I catch your name and company? (So I can remember you and prepare the best info for you!) 😊",
+        title: "Boss's AI assistant",
+        welcomeMessage: "Hello, I'm Boss's AI assistant. I can help with experience, skills and projects. If you like, share your name and company to introduce yourself.",
         placeholder: "Type your question...",
         send: "Send",
         errorMessage: "Sorry, an error occurred. Please try again 😅",
-        hint: "Chat with EVA AI, my self-made assistant!",
+        hint: "Ask about Boss's experience, skills and projects",
         privacyNote: "Your message and contact details will be stored only so Boss can get back to you."
     },
     a11y: {
         skipToMain: "Skip to main content",
         openMenu: "Open menu",
         closeMenu: "Close menu",
-        openChat: "Open EVA chat",
-        closeChat: "Close EVA chat",
-        minimizeChat: "Minimize EVA chat",
+        openChat: "Open AI assistant chat",
+        closeChat: "Close AI assistant chat",
+        minimizeChat: "Minimize AI assistant chat",
         dismissHint: "Dismiss hint",
         closeGallery: "Close enlarged image",
         closeDialog: "Close project details",
         galleryImage: (number) => `Behind-the-scenes photo ${number}`,
         zoomGalleryImage: "Enlarge image"
+    },
+    notFound: {
+        title: "Page not found",
+        body: "This link may be incorrect or the page may no longer exist.",
+        home: "Back to home",
+        resume: "View resume"
     },
     caseStudies: {
         eyebrow: "Work with impact",
@@ -339,7 +353,7 @@ export const en = {
     },
     hero: {
         available: "Available for Work",
-        name: "Pornpon Thanasuwanthat",
+        name: "Pornpon Thanasuwannatarn",
         role: "Content Coordinator & Multimedia Producer",
         desc: "Hi, I'm Boss, 32 years old. I have diverse experience across Production and Management roles. Currently developing Future Skills in AI Innovation to leverage AI technology for cost reduction and productivity enhancement in organizations.",
         viewResume: "View Resume",
@@ -442,8 +456,8 @@ export const en = {
         aboutDesc: "Assistant Marketing Manager and Digital Content Creator specializing in team management and creative media production. Deeply interested in applying AI Technology to enhance productivity and generate innovative solutions.",
         toolsMedia: "Tools & Media",
         aiTools: "AI Tools & Code Gen",
-        profileAlt: "Pornpon Thanasuwanthat",
-        name: "Pornpon Thanasuwanthat",
+        profileAlt: "Pornpon Thanasuwannatarn",
+        name: "Pornpon Thanasuwannatarn",
         title: "Assistant Marketing Manager  ·  AI-Powered Marketing",
         downloadResume: "Download Resume",
         education: {

@@ -141,7 +141,7 @@ const ProjectDemo = () => {
       </div>
 
       <div className="max-w-4xl mx-auto mt-16 text-center text-slate-600 text-xs pb-10">
-        <p>© 2026 Pornpon Thansuvanthanan · Built with React + Vite + Tailwind</p>
+        <p>© 2026 Pornpon Thanasuwannatarn · Built with React + Vite + Tailwind</p>
       </div>
     </div>
   );

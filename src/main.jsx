@@ -5,6 +5,7 @@ import './index.css'
 import App from './App.jsx'
 import { LanguageProvider } from './LanguageContext';
 import { isDoNotTrackEnabled } from './lib/visitor';
+import { contact } from './data/contact';
 
 class ErrorBoundary extends Component {
   constructor(props) {
@@ -24,18 +25,24 @@ class ErrorBoundary extends Component {
   render() {
     if (this.state.hasError) {
       return (
-        <div style={{ padding: '2rem', backgroundColor: '#fee2e2', color: '#991b1b', minHeight: '100vh', fontFamily: 'monospace' }}>
-          <h1 style={{ fontSize: '1.5rem', fontWeight: 'bold', marginBottom: '1rem' }}>Something went wrong.</h1>
-          <details style={{ whiteSpace: 'pre-wrap' }}>
-            <summary>Click for error details</summary>
-            <p style={{ marginTop: '1rem', fontWeight: 'bold' }}>{this.state.error && this.state.error.toString()}</p>
-            <p style={{ marginTop: '0.5rem', fontSize: '0.875rem' }}>{this.state.errorInfo && this.state.errorInfo.componentStack}</p>
-          </details>
+        <div style={{ padding: '2rem', backgroundColor: '#f8fafc', color: '#0f172a', minHeight: '100vh', fontFamily: 'system-ui, sans-serif' }}>
+          <main style={{ maxWidth: '36rem', margin: '4rem auto' }}>
+            <h1 style={{ fontSize: '1.5rem', fontWeight: 'bold', marginBottom: '0.75rem' }}>เกิดข้อผิดพลาด / Something went wrong</h1>
+            <p style={{ color: '#475569', lineHeight: 1.6 }}>กรุณาลองโหลดหน้าอีกครั้ง / Please reload the page and try again.</p>
+            <p style={{ marginTop: '1rem' }}><a href={`mailto:${contact.email}`} style={{ color: '#2563eb' }}>{contact.email}</a></p>
+          </main>
+          {import.meta.env.DEV && (
+            <details style={{ maxWidth: '48rem', margin: '2rem auto', whiteSpace: 'pre-wrap', color: '#475569' }}>
+              <summary>Error details (development only)</summary>
+              <p style={{ marginTop: '1rem', fontWeight: 'bold' }}>{this.state.error && this.state.error.toString()}</p>
+              <p style={{ marginTop: '0.5rem', fontSize: '0.875rem' }}>{this.state.errorInfo && this.state.errorInfo.componentStack}</p>
+            </details>
+          )}
           <button
             onClick={() => window.location.reload()}
-            style={{ marginTop: '2rem', padding: '0.5rem 1rem', backgroundColor: '#991b1b', color: 'white', borderRadius: '0.5rem', border: 'none', cursor: 'pointer' }}
+            style={{ display: 'block', margin: '2rem auto', padding: '0.75rem 1.25rem', backgroundColor: '#1e293b', color: 'white', borderRadius: '0.75rem', border: 'none', cursor: 'pointer', fontWeight: 'bold' }}
           >
-            Reload Page
+            โหลดหน้าอีกครั้ง / Reload page
           </button>
         </div>
       );
