@@ -9,11 +9,11 @@ const projects = [
     version: 'v1.1.0 · Production',
     versionColor: 'bg-emerald-100 text-emerald-700 border-emerald-200',
     stack: ['Next.js 14', 'PostgreSQL', 'Prisma', 'Upstash / QStash', 'Meta Graph API', 'Gemini Vision'],
-    accent: '#1A2B4A',
-    accentLight: '#F0F4FC',
+    accent: '#0e2a24',
+    accentLight: '#eef5f0',
     accentText: '#B8933A',
     icon: Database,
-    iconBg: 'bg-[#1A2B4A]',
+    iconBg: 'bg-[#0e2a24]',
     description: 'Full-stack CRM rebuilt from scratch for a Japanese cooking school in Bangkok. Unified FB+LINE inbox, chat-first revenue attribution, FEFO stock system, POS with Slip OCR payment verification.',
     features: [
       { icon: MessageSquare, label: 'Unified Inbox', desc: 'Facebook + LINE messages in one view, reply from CRM' },
@@ -54,7 +54,7 @@ const projects = [
 
 const ProjectDemo = () => {
   return (
-    <div className="min-h-screen bg-[#0f172a] text-white py-10 px-4 sm:px-6">
+    <div className="min-h-screen bg-[#0e2a24] text-white py-10 px-4 sm:px-6">
       <div className="max-w-4xl mx-auto mb-8 flex justify-between items-center">
         <Link to="/resume" className="inline-flex items-center gap-2 text-slate-400 hover:text-white font-bold transition-colors bg-white/5 px-4 py-2 rounded-xl border border-white/10">
           <ArrowLeft size={18} /> Back to Resume

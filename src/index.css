@@ -16,11 +16,39 @@
     /* Display tracking */
     --tracking-colossal: -0.04em;
 
-    /* Brand palette */
-    --color-brand: #2563eb;
-    --color-brand-dark: #1d4ed8;
-    --color-brand-light: #60a5fa;
-    --color-ink: #0f172a;
+    --font-mono: "IBM Plex Mono", ui-monospace, Consolas, monospace;
+
+    /* Brand palette: Bottle green, with Marigold as the one signal colour (home page: src/home/home.css) */
+    --color-brand: #1f6b52;
+    --color-brand-dark: #175543;
+    --color-brand-light: #5fa083;
+    --color-ink: #0e2a24;
+    --color-marigold: #f5b301;
+
+    /* The inner pages are written with Tailwind's blue and slate scales. Both are
+       re-pointed here so those pages share the home page's palette without edits. */
+    --color-blue-50: #eef5f0;
+    --color-blue-100: #ddebe2;
+    --color-blue-200: #bbd7c6;
+    --color-blue-300: #8fbea5;
+    --color-blue-400: #5fa083;
+    --color-blue-500: #3b8468;
+    --color-blue-600: #1f6b52;
+    --color-blue-700: #175543;
+    --color-blue-800: #134437;
+    --color-blue-900: #0f2e28;
+    --color-blue-950: #091d19;
+    --color-slate-50: #f3f5ee;
+    --color-slate-100: #e9ede3;
+    --color-slate-200: #d9dfd2;
+    --color-slate-300: #c1c9ba;
+    --color-slate-400: #98a293;
+    --color-slate-500: #6f7a6c;
+    --color-slate-600: #535e52;
+    --color-slate-700: #3c463d;
+    --color-slate-800: #26302a;
+    --color-slate-900: #14201b;
+    --color-slate-950: #0b1512;
 
     @keyframes bounce-slow {
 
@@ -45,7 +73,7 @@ body {
 }
 
 :focus-visible {
-    outline: 2px solid #2563eb;
+    outline: 2px solid #1f6b52;
     outline-offset: 2px;
 }
 
@@ -58,8 +86,8 @@ body {
     border-radius: 0.5rem;
     background: #fff;
     padding: 0.75rem 1rem;
-    color: #0f172a;
-    box-shadow: 0 4px 12px rgb(15 23 42 / 20%);
+    color: #0e2a24;
+    box-shadow: 0 4px 12px rgb(14 42 36 / 20%);
 }
 
 .skip-link:focus-visible {

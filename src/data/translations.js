@@ -19,10 +19,10 @@ export const th = {
             resume: "ประวัติการทำงาน"
         },
         pageDescriptions: {
-            home: "ช่วยทีมการตลาดส่งคอนเทนต์ทันแพลน คุมมาตรฐานแบรนด์ และลดงานซ้ำด้วย AI",
-            portfolio: "ผลงาน · Content Coordinator & Multimedia Producer",
-            gallery: "แกลเลอรี่ · Content Coordinator & Multimedia Producer",
-            resume: "ผมคือบอส ประสานงานการผลิตคอนเทนต์ครบวงจรมากว่า 4 ปี ให้แบรนด์สายความงาม ยานยนต์ และการศึกษา ตั้งแต่วาง Content Calendar คุม Brief และตารางถ่ายทำ ไปจนถึงตัดต่อและทำ Motion Graphic เอง และล่าสุดสร้างระบบ AI MarTech ที่ทีมใช้งานจริง"
+            home: "งานกระจัดกระจาย ผมจัดให้เป็นระบบ Product Owner ที่สร้างระบบ CRM และ ERP ให้ธุรกิจ จากพื้นฐานงานคอนเทนต์และการคุมทีมหน้างาน",
+            portfolio: "ผลงานคอนเทนต์ วิดีโอ Motion Graphic และ Cinematic ที่เผยแพร่บนช่องทางของแบรนด์",
+            gallery: "แกลเลอรี่ภาพถ่ายและเบื้องหลังการทำงาน",
+            resume: "ผมคือบอส เริ่มจากงานผลิตคอนเทนต์ ขยับมาคุมทีมหน้างาน แล้วมาสร้างระบบ CRM และ ERP ให้ธุรกิจ ล่าสุดเป็น Product Owner ดูแลระบบข้อมูลและงานขายของธุรกิจของขวัญองค์กร"
         }
     },
     chatbot: {
@@ -81,7 +81,7 @@ export const th = {
     hero: {
         available: "Available for Work",
         name: "พรพล ธนสุวรรณธาร",
-        role: "Content Coordinator & Multimedia Producer",
+        role: "Product Owner · Business Systems & AI",
         desc: "สวัสดีครับ ผม บอส ครับ อายุ 32 ปี มีประสบการณ์การทำงานที่หลากหลายและครอบคลุม ทั้งในสายงาน Production จนไปถึง Management และปัจจุบันกำลังศึกษาและพัฒนา Future Skill ด้าน AI Innovation เพื่อนำเทคโนโลยี AI มาลดต้นทุนและเพิ่มการผลิตให้องค์กรครับ",
         viewResume: "ดู Resume",
         viewPortfolio: "ดู Portfolio",
@@ -99,6 +99,13 @@ export const th = {
         badge: "Experience",
         title: "ประสบการณ์การทำงาน",
         timeline: [
+            {
+                title: "Product Owner",
+                company: "Therabis Co., Ltd. (SmartGift)",
+                period: "2026 (สัญญา 3 เดือน)",
+                type: "Contract",
+                desc: "ดูแลผลิตภัณฑ์และการนำระบบธุรกิจเข้าใช้กับธุรกิจของขวัญองค์กร สร้าง data pipeline รวมเอกสารธุรกิจเป็นฐานข้อมูลกลาง ย้ายงานขายเข้ามาทำบนระบบ ต่อฐานความรู้กับ LINE Chatbot และเตรียมข้อมูลให้ฝ่ายบัญชีกระทบยอด ส่งมอบให้ทีม in-house เมื่อครบสัญญา"
+            },
             {
                 title: "ผู้ช่วยผู้จัดการฝ่ายการตลาด",
                 company: "V School Food Institute",
@@ -205,6 +212,15 @@ export const th = {
             facebookDev: "Facebook Developer (Business): Token Permission ระดับ Page & Ad Management (Graph API)"
         },
         experience: {
+            therabis: {
+                title: "Product Owner",
+                company: "Therabis Co., Ltd. (SmartGift)",
+                period: "2026 (สัญญา 3 เดือน)",
+                responsibility1: "ดูแลผลิตภัณฑ์และการนำระบบธุรกิจ (ERP) เข้าใช้กับธุรกิจของขวัญองค์กร ทำงานคู่กับนักพัฒนา 1 คน โดยรับผิดชอบข้อมูล ระบบหลังบ้าน และโครงสร้างพื้นฐานเอง",
+                responsibility2: "สร้าง data pipeline รวมใบราคา แคตตาล็อก และข้อมูลจาก FlowAccount เป็นฐานข้อมูลกลางที่ตรวจย้อนกลับได้ และสอนทีมย้ายข้อมูลจากระบบเดิม",
+                responsibility3: "ย้ายงานขายเข้ามาทำบนระบบ ต่อฐานความรู้เข้ากับ LINE Chatbot ของบริษัท และเตรียมข้อมูลให้ฝ่ายบัญชีกระทบยอด",
+                responsibility4: "ส่งมอบให้ทีม in-house เมื่อครบสัญญา โมดูลจัดซื้อวางโครงไว้ ยังไม่ได้อบรมผู้ใช้"
+            },
             vSchool: {
                 title: "ผู้ช่วยผู้จัดการฝ่ายการตลาด",
                 company: "V School Food Institute",
@@ -212,7 +228,8 @@ export const th = {
                 responsibility1: "วางแผนกลยุทธ์ Marcom และบริหารจัดการทีม Marketing ภาพรวม",
                 responsibility2: "ออกแบบและสร้างระบบ Zuri: AI MarTech Ecosystem (Multi-Tenant) พร้อมฟีเจอร์ AI KPI Assessment สำหรับประเมินการทำงานแอดมิน",
                 responsibility3: "พัฒนา Customer Insight & Smart Journey Mapping และการเทรน AI เพื่อตอบแชทลูกค้าอัตโนมัติ",
-                responsibility4: "ดูแลมาตรฐาน Brand CI, ผลักดันโปรเจกต์สำคัญ และจัดทำ Dashboard รายงานต่อผู้บริหาร"
+                responsibility4: "ดูแลมาตรฐาน Brand CI, ผลักดันโปรเจกต์สำคัญ และจัดทำ Dashboard รายงานต่อผู้บริหาร",
+                responsibility5: "ออกแบบโมดูลสต็อกวัตถุดิบที่ตัดตามสูตรของแต่ละคอร์ส และวงจรจัดซื้อจากใบสั่งซื้อถึงรับของ ในระบบเดียวกัน"
             },
             deputyManager: {
                 title: "รองผู้จัดการ",
@@ -292,10 +309,10 @@ export const en = {
             resume: "Resume"
         },
         pageDescriptions: {
-            home: "I help marketing teams ship content on schedule, keep the brand safe, and cut repetitive work with AI.",
-            portfolio: "Portfolio · Content Coordinator & Multimedia Producer",
-            gallery: "Gallery · Content Coordinator & Multimedia Producer",
-            resume: "I'm Boss. For 4+ years I've coordinated end-to-end content production for beauty, automotive and education brands: planning content calendars, running briefs and shoot schedules, editing video and motion graphics myself, and most recently building AI MarTech systems teams actually use."
+            home: "Scattered work, made into a system. A Product Owner who builds CRM and ERP systems for businesses, with a background in content and running floor teams.",
+            portfolio: "Content work: video, motion graphics and cinematic pieces published on brand channels.",
+            gallery: "Photo gallery and behind-the-scenes work.",
+            resume: "I'm Boss. I started in content production, moved into running floor teams, then into building CRM and ERP systems for businesses. Most recently I was Product Owner for the data and sales systems of a corporate-gift business."
         }
     },
     chatbot: {
@@ -354,7 +371,7 @@ export const en = {
     hero: {
         available: "Available for Work",
         name: "Pornpon Thanasuwannatarn",
-        role: "Content Coordinator & Multimedia Producer",
+        role: "Product Owner · Business Systems & AI",
         desc: "Hi, I'm Boss, 32 years old. I have diverse experience across Production and Management roles. Currently developing Future Skills in AI Innovation to leverage AI technology for cost reduction and productivity enhancement in organizations.",
         viewResume: "View Resume",
         viewPortfolio: "View Portfolio",
@@ -372,6 +389,13 @@ export const en = {
         badge: "Experience",
         title: "Work Experience",
         timeline: [
+            {
+                title: "Product Owner",
+                company: "Therabis Co., Ltd. (SmartGift)",
+                period: "2026 (3-month contract)",
+                type: "Contract",
+                desc: "Owned the product and the rollout of business systems for a corporate-gift business. Built the data pipeline that turns business documents into one database, moved sales onto the system, connected the knowledge base to the LINE chatbot, and prepared data for accounting to reconcile. Handed over to the in-house team at the end of the contract."
+            },
             {
                 title: "Assistant Marketing Manager",
                 company: "V School Food Institute",
@@ -478,13 +502,23 @@ export const en = {
             facebookDev: "Facebook Developer (Business): Token Permission for Page & Ad Management (Graph API)"
         },
         experience: {
+            therabis: {
+                title: "Product Owner",
+                company: "Therabis Co., Ltd. (SmartGift)",
+                period: "2026 (3-month contract)",
+                responsibility1: "Owned the product and the rollout of business systems (ERP) for a corporate-gift business, working with one developer and handling data, back end and infrastructure myself.",
+                responsibility2: "Built the data pipeline that brings price sheets, catalogues and FlowAccount exports into one auditable database, and taught the team to migrate data from the old system.",
+                responsibility3: "Moved the sales process onto the system, connected the knowledge base to the company's LINE chatbot, and prepared data for accounting to reconcile.",
+                responsibility4: "Handed over to the in-house team at the end of the contract. Purchasing was scaffolded; user training had not started."
+            },
             vSchool: {
                 title: "Assistant Marketing Manager",
                 company: "V School Food Institute",
                 period: "Jan - Mar 2026",
                 responsibility1: "Planned marketing strategies and managed the marketing team.",
                 responsibility2: "Started building the Zuri CRM system for customer relationship management.",
-                responsibility3: "Coordinated between marketing and operations departments to drive brand growth."
+                responsibility3: "Coordinated between marketing and operations departments to drive brand growth.",
+                responsibility4: "Designed recipe-based ingredient stock and purchase-order-to-goods-receipt purchasing in the same system."
             },
             deputyManager: {
                 title: "Deputy Manager",

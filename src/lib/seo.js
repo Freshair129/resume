@@ -12,11 +12,12 @@ const PAGE_META = {
   '/': { title: 'home', description: 'home' },
   '/portfolio': { title: 'portfolio', description: 'portfolio' },
   '/gallery': { title: 'gallery', description: 'gallery' },
+  '/resume/product-owner': { title: 'resume', description: 'resume' },
   '/resume/content-coordinator': { title: 'resume', description: 'resume' },
 };
 
-const FALLBACK_TITLE = 'พรพล ธนสุวรรณธาร (บอส) · Content Coordinator & Multimedia Producer';
-const FALLBACK_DESCRIPTION = 'Content Coordinator & Multimedia Producer ประสบการณ์ 4+ ปี ประสานงานการผลิตคอนเทนต์ครบวงจรให้แบรนด์ความงาม ยานยนต์ และการศึกษา เคยบริหารทีม 60+ คน และสร้างระบบ AI MarTech ที่ใช้งานจริง (Zuri, V School CRM)';
+const FALLBACK_TITLE = 'พรพล ธนสุวรรณธาร (บอส) · Product Owner · Business Systems & AI';
+const FALLBACK_DESCRIPTION = 'Product Owner ที่สร้างระบบ CRM และ ERP ให้ธุรกิจ จากพื้นฐานงานคอนเทนต์ 4+ ปี และการบริหารทีมหน้างาน 60+ คน เรซูเม่ ผลงาน และระบบที่สร้าง (Zuri, V School CRM, SmartGift)';
 
 export const usePageMeta = () => {
   const { pathname } = useLocation();

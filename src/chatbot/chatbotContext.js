@@ -7,7 +7,9 @@ export const resumeContext = {
         location: "Bangkok, Thailand",
     },
     siteUrl: "https://resume-ecru-five-15.vercel.app",
+    role: "Product Owner · Business Systems & AI",
     experience: [
+        { title: "Product Owner", company: "Therabis Co., Ltd. (SmartGift)", period: "2026 (3-month contract)", type: "Contract" },
         { title: "Assistant Marketing Manager", company: "V School Food Institute", period: "Jan - Mar 2026", type: "Full-Time" },
         { title: "Deputy Manager", company: "Hospital Feel Good Club", period: "2024 - 2025", type: "Full-Time" },
         { title: "Operations Manager", company: "Joe Luxury Car Service (Family Business)", period: "2024", type: "Full-Time" },
@@ -30,6 +32,11 @@ export const resumeContext = {
         development: "Facebook Developer (Business): Token Permission for Page & Ad Management (Graph API)",
     },
     caseStudies: [
+        {
+            title: "SmartGift data and sales system",
+            client: "Therabis Co., Ltd.",
+            summary: "As Product Owner, built the pipeline that brings price sheets, catalogues and FlowAccount exports into one auditable database, moved sales onto the system, connected the knowledge base to the company's LINE chatbot, and prepared data for accounting to reconcile. Handed over to the in-house team at the end of a three-month contract; purchasing was scaffolded and user training had not started.",
+        },
         {
             title: "Zuri AI MarTech Ecosystem",
             client: "V School Food Institute",

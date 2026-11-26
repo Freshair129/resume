@@ -46,6 +46,12 @@ Get a Gemini API key from [Google AI Studio](https://aistudio.google.com/app/api
 - `.codex/` — task driver scripts.
 - `.tasks/` — task briefs, plans, and handoff evidence.
 
+## Home page
+
+The home page (`src/home/`) is one scroll-driven shot. `Home.jsx` renders the chapters, `director.js` reads the scroll position each frame and draws one field of points on a canvas, and `formations.js` holds the shapes those points take. Chapters declare their colour field and shapes in `data-room` and `data-scenes` attributes; copy lives in `src/data/story.js` and positioning in `src/data/profile.js`. No animation library is involved, and `prefers-reduced-motion` turns the pinned chapters into ordinary sections.
+
+Palette: Bottle `#0e2a24`, Sheet `#f2f5ec`, Marigold `#f5b301`. Tailwind's blue and slate scales are re-pointed to it in `src/index.css`, which is how the inner pages share it.
+
 ## Deployment
 
 The site is deployed on Vercel at [the production URL](https://resume-ecru-five-15.vercel.app). The GitHub repository is [Freshair129/resume](https://github.com/Freshair129/resume).

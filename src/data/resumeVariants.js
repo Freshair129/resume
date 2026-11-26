@@ -2,6 +2,11 @@
 // Each variant controls: experience order, title, about text, emphasis, and download file
 
 export const allExperiences = {
+  therabis: {
+    key: 'therabis',
+    useTranslation: true,
+    translationKey: 'therabis'
+  },
   vSchool: {
     key: 'vSchool',
     useTranslation: true,
@@ -43,9 +48,9 @@ export const allExperiences = {
   }
 };
 
-// Default experience order — all 8 positions, reverse chronological
+// Default experience order — all 9 positions, reverse chronological
 const defaultOrder = [
-  'vSchool', 'deputyManager', 'operationsManager',
+  'therabis', 'vSchool', 'deputyManager', 'operationsManager',
   'contentCreatorPermanent', 'contentCreatorPartTime',
   'freelance', 'editorContract', 'internship'
 ];
@@ -66,6 +71,24 @@ export const resumeVariants = {
     aboutOverride: null,
     emphasisKeys: []
   },
+  // Site default since 2026-11. No downloadable file yet: the page itself prints to PDF,
+  // and the Google Doc above still holds the content-coordinator version.
+  'product-owner': {
+    label: 'Product Owner',
+    roleName: 'Product Owner and business systems roles',
+    downloadFile: null,
+    viewFile: null,
+    experienceOrder: defaultOrder,
+    titleOverride: {
+      en: 'Product Owner · Business Systems & AI',
+      th: 'Product Owner · Business Systems & AI'
+    },
+    aboutOverride: {
+      en: 'Product Owner who came up through content production and floor operations, and now builds CRM and ERP systems for businesses: at V School Food Institute and, most recently, for the SmartGift business at Therabis. I work from real documents and data to find requirements, structure data so every figure can be traced, write specifications a developer can build from, and use AI tools in daily work.',
+      th: 'Product Owner ที่เติบโตมาจากงานผลิตคอนเทนต์และงานบริหารหน้างาน ปัจจุบันสร้างระบบ CRM และ ERP ให้ธุรกิจ ทั้งที่ V School Food Institute และล่าสุดกับธุรกิจ SmartGift ของ Therabis ถนัดไล่ความต้องการจากเอกสารและข้อมูลจริง วางโครงสร้างข้อมูลให้ตรวจย้อนกลับได้ เขียนสเปกส่งต่อให้นักพัฒนา และใช้ AI ในงานประจำวัน'
+    },
+    emphasisKeys: ['therabis', 'vSchool', 'deputyManager']
+  },
   'content-coordinator': {
     label: 'Content Coordinator',
     roleName: 'Content Coordinator Position',
@@ -73,7 +96,7 @@ export const resumeVariants = {
     viewFile: RESUME_DOC_VIEW,
     experienceOrder: [
       'contentCreatorPermanent', 'contentCreatorPartTime', 'editorContract',
-      'freelance', 'vSchool', 'deputyManager', 'operationsManager', 'internship'
+      'freelance', 'therabis', 'vSchool', 'deputyManager', 'operationsManager', 'internship'
     ],
     titleOverride: {
       en: 'Content Coordinator & Multimedia Producer',

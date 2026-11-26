@@ -83,11 +83,11 @@ const ChatbotWidget = () => {
                     <button
                         ref={launcherRef}
                         onClick={openChat}
-                        className="relative bg-blue-600 text-white p-4 rounded-full shadow-2xl shadow-blue-600/30 hover:bg-blue-700 transition-all hover:scale-105 group pointer-events-auto"
+                        className="relative bg-ink text-white p-4 rounded-full border-2 border-white/70 shadow-2xl shadow-black/30 hover:bg-blue-800 transition-all hover:scale-105 group pointer-events-auto"
                         aria-label={t.a11y.openChat}
                     >
                         <MessageCircle size={26} className="group-hover:rotate-12 transition-transform" />
-                        <span className="absolute -top-1 -right-1 bg-slate-900 text-white text-[10px] font-black rounded-full px-1.5 py-0.5 leading-none border-2 border-white">
+                        <span className="absolute -top-1 -right-1 bg-marigold text-ink text-[10px] font-black rounded-full px-1.5 py-0.5 leading-none border-2 border-ink">
                             AI
                         </span>
                     </button>
