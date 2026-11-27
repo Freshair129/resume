@@ -195,6 +195,22 @@ test('chat POST falls back to Claude when the knowledge base has no evidence', a
   assert.equal(calls.knowledge[0].body.lang, 'th');
 });
 
+test('chat POST falls back to Claude when the knowledge base returns only raw excerpts', async () => {
+  process.env.ANTHROPIC_API_KEY = testApiKey;
+  process.env.KNOWLEDGE_API_ORIGIN = kbOrigin;
+  process.env.PORTFOLIO_BRIDGE_TOKEN = bridgeToken;
+  stubFetch({
+    knowledge: () => okJson({
+      answer: 'Summary temporarily unavailable. [1] excerpt',
+      citations: [{ title: 'GenesisBlockDB' }],
+      confidence: 'source_excerpt',
+      status: 'summary_unavailable',
+    }),
+    claude: () => okJson(claudeMessage('fallback answer')),
+  });
+  assert.equal((await postChat({ message: 'Hi' }, 'chat-kb-excerpt')).data.source, 'claude');
+});
+
 test('chat POST falls back to Claude when the knowledge base is unreachable', async () => {
   process.env.ANTHROPIC_API_KEY = testApiKey;
   process.env.KNOWLEDGE_API_ORIGIN = kbOrigin;

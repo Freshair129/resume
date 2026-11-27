@@ -44,7 +44,9 @@ export async function askKnowledge(config, message, lang) {
   }
   const answer = typeof data?.answer === 'string' ? data.answer.trim() : '';
   const citations = Array.isArray(data?.citations) ? data.citations : [];
-  if (!answer || data.confidence === 'none' || !citations.length) return null;
+  // Only a finished, grounded summary is shown. When the local summarizer is slow the API
+  // returns raw source excerpts ("source_excerpt"); the caller falls back to Claude instead.
+  if (!answer || data.confidence !== 'grounded_summary' || !citations.length) return null;
 
   const sources = citations
     .filter((c) => c && typeof c.title === 'string')
