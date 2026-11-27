@@ -1,0 +1,10 @@
+# Never upload local secrets or local Vercel state with `vercel deploy`.
+# (When this file exists, the CLI uses it instead of its defaults, so keep the usual ignores too.)
+.env
+.env.*
+!.env.example
+.vercel
+node_modules
+dist
+.tasks/*
+!.tasks/_template/
