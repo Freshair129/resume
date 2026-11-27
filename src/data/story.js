@@ -142,6 +142,44 @@ export const story = {
             { label: 'Order Management ใบสั่งขายและการชำระเงิน', state: 'open' },
             { label: 'Warehouse ตำแหน่งจัดเก็บและการตรวจนับ', state: 'open' },
           ],
+          shots: [
+            { src: '/marketing/zuriai_inventory.webp', alt: 'หน้าคลังสินค้าใน zuri.ai ข้อมูลทดสอบ', w: 1280, h: 720 },
+            { src: '/marketing/zuriai_procurement.webp', alt: 'หน้าใบสั่งซื้อและใบรับของใน zuri.ai ข้อมูลทดสอบ', w: 1280, h: 720 },
+          ],
+        },
+        {
+          id: 'fung',
+          title: 'FUNG ผู้ช่วยการประชุม',
+          where: 'ผลิตภัณฑ์ของตัวเอง เปิดเบต้าบน Windows',
+          state: 'built',
+          body:
+            'แอปเดสก์ท็อปที่บันทึกเสียงประชุมและถอดความบนเครื่องของผู้ใช้เอง เป้าหมายคือผู้ช่วยที่ฟัง เข้าใจ ค้นข้อมูล และช่วยลงมือระหว่างประชุม แล้วสรุปกับงานติดตามให้หลังจบ',
+          parts: [
+            { label: 'บันทึกเสียงและถอดความบนเครื่อง (เบต้า v0.1.0)', state: 'built' },
+            { label: 'ทบทวนบันทึกการประชุมย้อนหลัง', state: 'built' },
+            { label: 'เก็บข้อมูลการประชุมใน GenesisBlockDB บนเครื่อง', state: 'built' },
+            { label: 'ผู้ช่วยที่ช่วยค้นข้อมูลและลงมือระหว่างประชุม', state: 'open' },
+            { label: 'แอปมือถือ', state: 'open' },
+          ],
+          shots: [
+            { src: '/marketing/fung_live.webp', alt: 'หน้าประชุมสดของ FUNG Desktop', w: 1280, h: 720 },
+            { src: '/marketing/fung_review_mockup.webp', alt: 'แบบร่างหน้าบันทึกย้อนหลังของ FUNG (mockup ข้อมูลตัวอย่าง)', w: 1440, h: 901 },
+          ],
+        },
+        {
+          id: 'genesisblock',
+          title: 'GenesisBlockDB',
+          where: 'ผลิตภัณฑ์ของตัวเอง โอเพนซอร์ส',
+          state: 'built',
+          body:
+            'ฐานข้อมูลกราฟและเวกเตอร์แบบฝังในแอป ทำงานบนเครื่องเป็นหลัก เขียนแกนด้วย Rust ใช้เก็บความสัมพันธ์ของข้อมูลให้แอป AI และแอปที่ข้อมูลโยงกันเยอะ เป็นฐานข้อมูลของ FUNG, NotiKeeper และ GoVibe',
+          parts: [
+            { label: 'แกน Rust: WAL, กราฟ, ดัชนีเวกเตอร์ HNSW และประวัติย้อนเวลา', state: 'built' },
+            { label: 'แพ็กเกจ Node.js, REST server, MCP server และ Docker', state: 'built' },
+            { label: 'SDK สำหรับ iOS, Android และ React Native', state: 'built' },
+            { label: 'โครงสร้างกราฟแคตตาล็อกสินค้าของ SmartGift', state: 'built' },
+            { label: 'แพ็กเกจ Rust บน crates.io', state: 'open' },
+          ],
         },
       ],
     },
@@ -354,6 +392,44 @@ export const story = {
             { label: 'Customer: inbox and sales follow-ups', state: 'built' },
             { label: 'Order management: sales orders and payments', state: 'open' },
             { label: 'Warehouse: storage locations and stocktakes', state: 'open' },
+          ],
+          shots: [
+            { src: '/marketing/zuriai_inventory.webp', alt: 'Inventory screen in zuri.ai, test data', w: 1280, h: 720 },
+            { src: '/marketing/zuriai_procurement.webp', alt: 'Purchase order and goods receipt screen in zuri.ai, test data', w: 1280, h: 720 },
+          ],
+        },
+        {
+          id: 'fung',
+          title: 'FUNG meeting assistant',
+          where: 'My own product, public beta on Windows',
+          state: 'built',
+          body:
+            'A desktop app that records meetings and transcribes them on the user\'s own machine. The goal is an assistant that listens, understands, looks things up and helps act during the meeting, then leaves a summary and follow-ups afterwards.',
+          parts: [
+            { label: 'On-device recording and transcription (beta v0.1.0)', state: 'built' },
+            { label: 'Reviewing past meeting records', state: 'built' },
+            { label: 'Meeting data stored locally in GenesisBlockDB', state: 'built' },
+            { label: 'Assistant that looks things up and acts during the meeting', state: 'open' },
+            { label: 'Mobile app', state: 'open' },
+          ],
+          shots: [
+            { src: '/marketing/fung_live.webp', alt: 'Live meeting screen in FUNG Desktop', w: 1280, h: 720 },
+            { src: '/marketing/fung_review_mockup.webp', alt: 'Design mockup of the FUNG meeting history screen, sample data', w: 1440, h: 901 },
+          ],
+        },
+        {
+          id: 'genesisblock',
+          title: 'GenesisBlockDB',
+          where: 'My own product, open source',
+          state: 'built',
+          body:
+            'An embedded, local-first graph and vector database with a Rust core. It stores connected data for AI apps and other relationship-heavy apps, and is the database behind FUNG, NotiKeeper and GoVibe.',
+          parts: [
+            { label: 'Rust core: WAL, property graph, HNSW vector index and bitemporal history', state: 'built' },
+            { label: 'Node.js package, REST server, MCP server and Docker image', state: 'built' },
+            { label: 'iOS, Android and React Native SDKs', state: 'built' },
+            { label: 'Product catalog graph schema for SmartGift', state: 'built' },
+            { label: 'Rust crate on crates.io', state: 'open' },
           ],
         },
       ],
