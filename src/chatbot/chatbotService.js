@@ -1,8 +1,9 @@
 /**
  * Chatbot Service
  *
- * Sends requests to /api/chat — the Vercel Function that holds the Gemini key
- * server-side (see api/chat.js). VITE_CHAT_API_URL may override the endpoint.
+ * Sends requests to /api/chat — the Vercel Function that asks the Portfolio Knowledge API
+ * first and falls back to Claude, keeping every key server-side (see api/chat.js).
+ * VITE_CHAT_API_URL may override the endpoint.
  *
  * The browser never sees an API key.
  */

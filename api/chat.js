@@ -1,28 +1,39 @@
-// Vercel Function: proxies chatbot requests to Gemini so the API key stays on the server.
-// Web-standard handler signature (Request -> Response). The same module is served
-// locally by the Vite dev middleware in vite.config.js.
+// Vercel Function for the site chatbot. Web-standard handler signature (Request -> Response);
+// the same module is served locally by the Vite dev middleware in vite.config.js.
+//
+// Answer order:
+//   1. Portfolio Knowledge API (GenesisBlockDB retrieval + local Ollama summary) through its
+//      bridge, when KNOWLEDGE_API_ORIGIN and PORTFOLIO_BRIDGE_TOKEN are set and it has evidence.
+//   2. Claude with the static resume context, when ANTHROPIC_API_KEY is set.
+// Every key stays on the server.
+import Anthropic from '@anthropic-ai/sdk';
 import { resumeContext, systemPrompt } from '../src/chatbot/chatbotContext.js';
 import { getSupabaseAdmin } from './_lib/supabase.js';
 import { isUuid, upsertVisitor } from './_lib/visitorData.js';
 import { clientKey, createRateLimiter } from './_lib/rateLimit.js';
+import { askKnowledge, knowledgeConfig } from './_lib/knowledge.js';
 
-const MODEL = process.env.GEMINI_MODEL || 'gemini-2.5-flash';
+const MODEL = process.env.CLAUDE_MODEL || 'claude-opus-5-5';
+const CLAUDE_TIMEOUT_MS = 20000;
 const MAX_MESSAGE_CHARS = 2000;
 const MAX_HISTORY_TURNS = 20;
 const MAX_HISTORY_CHARS = 12000;
 const chatLimiter = createRateLimiter({ limit: 20, windowMs: 10 * 60 * 1000 });
+const SYSTEM_TEXT = `${systemPrompt}\n\nContext:\n${JSON.stringify(resumeContext)}`;
 
-const json = (data, status = 200) =>
+const json = (data, status = 200, headers = {}) =>
   new Response(JSON.stringify(data), {
     status,
-    headers: { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store' },
+    headers: { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store', ...headers },
   });
 
 export function GET() {
-  return json({ ok: true, model: MODEL, configured: Boolean(process.env.GEMINI_API_KEY) });
+  const knowledge = Boolean(knowledgeConfig());
+  const claude = Boolean(process.env.ANTHROPIC_API_KEY);
+  return json({ ok: true, configured: knowledge || claude, knowledge, claude, model: MODEL });
 }
 
-async function logChatExchange(body, userMessage, assistantMessage) {
+async function logChatExchange(body, backend, userMessage, assistantMessage) {
   const supabase = getSupabaseAdmin();
   if (!supabase) return;
 
@@ -35,7 +46,7 @@ async function logChatExchange(body, userMessage, assistantMessage) {
   const { error: conversationError } = await supabase.from('conversations').upsert({
     id: conversationId,
     visitor_id: visitor.id,
-    backend: 'gemini',
+    backend,
   }, { onConflict: 'id', ignoreDuplicates: true });
   if (conversationError) throw conversationError;
 
@@ -52,9 +63,54 @@ async function logChatExchange(body, userMessage, assistantMessage) {
   if (countError) throw countError;
 }
 
+// Builds Claude messages from the client history: oldest turns dropped past the caps,
+// and the list starts with a user turn.
+export function buildMessages(rawHistory, message) {
+  const history = Array.isArray(rawHistory) ? rawHistory.slice(-MAX_HISTORY_TURNS) : [];
+  const messages = [];
+  for (const turn of history) {
+    if (!turn || typeof turn.content !== 'string' || !turn.content.trim()) continue;
+    messages.push({ role: turn.role === 'user' ? 'user' : 'assistant', content: turn.content.slice(0, MAX_MESSAGE_CHARS) });
+  }
+  let historyChars = messages.reduce((total, turn) => total + turn.content.length, 0);
+  while (messages.length && historyChars > MAX_HISTORY_CHARS) {
+    historyChars -= messages.shift().content.length;
+  }
+  while (messages.length && messages[0].role !== 'user') messages.shift();
+  messages.push({ role: 'user', content: message });
+  return messages;
+}
+
+async function askClaude(apiKey, history, message) {
+  const client = new Anthropic({
+    apiKey,
+    // Resolve fetch at call time so the platform (and tests) can supply it.
+    fetch: (...args) => globalThis.fetch(...args),
+    timeout: CLAUDE_TIMEOUT_MS,
+    maxRetries: 1,
+  });
+  const response = await client.beta.messages.create({
+    model: MODEL,
+    max_tokens: 4096,
+    system: [{ type: 'text', text: SYSTEM_TEXT, cache_control: { type: 'ephemeral' } }],
+    messages: buildMessages(history, message),
+    output_config: { effort: 'low' },
+    betas: ['server-side-fallback-2026-07-01'],
+    fallbacks: 'default',
+  });
+  if (response.stop_reason === 'refusal') return { text: null, reason: 'SAFETY' };
+  const text = response.content
+    .filter((block) => block.type === 'text')
+    .map((block) => block.text)
+    .join('')
+    .trim();
+  return text ? { text } : { text: null, reason: response.stop_reason === 'max_tokens' ? 'MAX_TOKENS' : 'EMPTY' };
+}
+
 export async function POST(request) {
-  const apiKey = process.env.GEMINI_API_KEY;
-  if (!apiKey) return json({ error: 'Chat is not configured on the server.' }, 503);
+  const knowledge = knowledgeConfig();
+  const apiKey = process.env.ANTHROPIC_API_KEY;
+  if (!knowledge && !apiKey) return json({ error: 'Chat is not configured on the server.' }, 503);
 
   let body;
   try {
@@ -69,87 +125,58 @@ export async function POST(request) {
 
   const rateLimit = chatLimiter.check(clientKey(request));
   if (rateLimit.limited) {
-    return new Response(JSON.stringify({ error: 'Too many messages. Please try again later.' }), {
-      status: 429,
-      headers: {
-        'Content-Type': 'application/json; charset=utf-8',
-        'Cache-Control': 'no-store',
-        'Retry-After': String(rateLimit.retryAfterSeconds),
-      },
+    return json({ error: 'Too many messages. Please try again later.' }, 429, {
+      'Retry-After': String(rateLimit.retryAfterSeconds),
     });
   }
 
-  const history = Array.isArray(body.history) ? body.history.slice(-MAX_HISTORY_TURNS) : [];
-  const contents = [];
-  for (const turn of history) {
-    if (!turn || typeof turn.content !== 'string' || !turn.content.trim()) continue;
-    contents.push({
-      role: turn.role === 'user' ? 'user' : 'model',
-      parts: [{ text: turn.content.slice(0, MAX_MESSAGE_CHARS) }],
-    });
-  }
-  let historyChars = contents.reduce((total, turn) => total + turn.parts[0].text.length, 0);
-  while (contents.length && historyChars > MAX_HISTORY_CHARS) {
-    historyChars -= contents.shift().parts[0].text.length;
-  }
-  // Gemini requires the first turn to come from the user.
-  while (contents.length && contents[0].role !== 'user') contents.shift();
-  contents.push({ role: 'user', parts: [{ text: message }] });
+  const lang = body?.visitor?.language === 'en' ? 'en' : 'th';
+  let backend = null;
+  let text = null;
+  let reason = 'EMPTY';
 
-  let upstream;
-  try {
-    upstream = await fetch(
-      `https://generativelanguage.googleapis.com/v1beta/models/${MODEL}:generateContent`,
-      {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json', 'x-goog-api-key': apiKey },
-        body: JSON.stringify({
-          system_instruction: {
-            parts: [{ text: `${systemPrompt}\n\nContext:\n${JSON.stringify(resumeContext)}` }],
-          },
-          contents,
-          generationConfig: { temperature: 0.7, maxOutputTokens: 1024 },
-        }),
-        signal: AbortSignal.timeout(20000),
-      },
-    );
-
-  } catch (error) {
-    if (error?.name === 'TimeoutError') {
-      return json({ error: 'The assistant timed out. Please try again.' }, 504);
+  if (knowledge) {
+    const answer = await askKnowledge(knowledge, message, lang);
+    if (answer) {
+      backend = 'knowledge';
+      text = answer.text;
     }
-    return json({ error: 'The assistant is unavailable right now.' }, 502);
   }
 
-  if (!upstream.ok) {
-    console.error('Gemini upstream error', upstream.status);
-    return json({ error: 'The assistant is unavailable right now.' }, 502);
-  }
-
-  let data;
-  let candidate;
-  let text;
-  try {
-    data = await upstream.json();
-    candidate = data.candidates?.[0];
-    text = candidate?.content?.parts?.map((p) => p.text).filter(Boolean).join('');
-  } catch {
-    return json({ error: 'The assistant is unavailable right now.' }, 502);
-  }
-  if (text) {
-    if (body?.dnt !== true && request.headers.get('dnt') !== '1') {
-      try {
-        await logChatExchange(body, message, text);
-      } catch (error) {
-        console.error('Chat logging failed:', {
-          code: error?.code || 'unknown',
-          message: error?.message || 'Unknown Supabase error',
-        });
+  if (!text && apiKey) {
+    try {
+      const result = await askClaude(apiKey, body.history, message);
+      backend = 'claude';
+      text = result.text;
+      if (!text) reason = result.reason;
+    } catch (error) {
+      if (error instanceof Anthropic.APIConnectionTimeoutError) {
+        return json({ error: 'The assistant timed out. Please try again.' }, 504);
       }
+      if (error instanceof Anthropic.APIError) {
+        console.error('Claude upstream error', error.status ?? 'connection');
+      } else {
+        console.error('Claude request failed', error?.name || 'Error');
+      }
+      return json({ error: 'The assistant is unavailable right now.' }, 502);
     }
-    return json({ response: text });
   }
 
-  const reason = candidate?.finishReason || data.promptFeedback?.blockReason || 'EMPTY';
-  return json({ response: null, reason });
+  if (!text) {
+    // Knowledge base only, and it had no evidence or was unreachable.
+    if (!apiKey) return json({ error: 'The assistant is unavailable right now.' }, 502);
+    return json({ response: null, reason });
+  }
+
+  if (body?.dnt !== true && request.headers.get('dnt') !== '1') {
+    try {
+      await logChatExchange(body, backend, message, text);
+    } catch (error) {
+      console.error('Chat logging failed:', {
+        code: error?.code || 'unknown',
+        message: error?.message || 'Unknown Supabase error',
+      });
+    }
+  }
+  return json({ response: text, source: backend });
 }

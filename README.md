@@ -28,8 +28,10 @@ Set values in `.env` for local development or in the deployment environment. Thi
 
 | Variable | Purpose |
 | --- | --- |
-| `GEMINI_API_KEY` | Server-side key for the chatbot. |
-| `GEMINI_MODEL` | Optional chatbot model override. |
+| `KNOWLEDGE_API_ORIGIN` | HTTPS origin of the Portfolio Knowledge API bridge; the chatbot asks it first. |
+| `PORTFOLIO_BRIDGE_TOKEN` | Server-side token the bridge requires (32+ characters). |
+| `ANTHROPIC_API_KEY` | Server-side key for the Claude fallback. |
+| `CLAUDE_MODEL` | Optional Claude model override (default `claude-opus-5-5`). |
 | `SUPABASE_URL` | Supabase project URL for server-side visitor data. |
 | `SUPABASE_SERVICE_ROLE_KEY` | Server-side service-role access for visitor data. |
 | `VITE_CHAT_API_URL` | Optional chatbot endpoint override. |
