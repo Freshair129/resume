@@ -22,17 +22,17 @@ export const th = {
             home: "งานกระจัดกระจาย ผมจัดให้เป็นระบบ Product Owner ที่สร้างระบบ CRM และ ERP ให้ธุรกิจ จากพื้นฐานงานคอนเทนต์และการคุมทีมหน้างาน",
             portfolio: "ผลงานคอนเทนต์ วิดีโอ Motion Graphic และ Cinematic ที่เผยแพร่บนช่องทางของแบรนด์",
             gallery: "แกลเลอรี่ภาพถ่ายและเบื้องหลังการทำงาน",
-            resume: "ผมคือบอส เริ่มจากงานผลิตคอนเทนต์ ขยับมาคุมทีมหน้างาน แล้วมาสร้างระบบ CRM และ ERP ให้ธุรกิจ ล่าสุดเป็น Product Owner ดูแลระบบข้อมูลและงานขายของธุรกิจของขวัญองค์กร"
+            resume: "ผมชื่อพรพล ธนสุวรรณธาร เริ่มจากงานผลิตคอนเทนต์ ขยับมาคุมทีมหน้างาน แล้วมาสร้างระบบ CRM และ ERP ให้ธุรกิจ ล่าสุดเป็น Product Owner ดูแลระบบข้อมูลและงานขายของธุรกิจของขวัญองค์กร"
         }
     },
     chatbot: {
-        title: "ผู้ช่วย AI ของบอส",
-        welcomeMessage: "สวัสดีครับ ผมคือผู้ช่วย AI ของบอส ช่วยตอบคำถามเรื่องประสบการณ์ ทักษะ และผลงานได้ครับ หากสะดวก แนะนำตัวพร้อมชื่อและบริษัทได้ครับ",
+        title: "ผู้ช่วย AI ของพรพล",
+        welcomeMessage: "สวัสดีครับ ผมคือผู้ช่วย AI ของพรพล ช่วยตอบคำถามเรื่องประสบการณ์ ทักษะ และผลงานได้ครับ หากสะดวก แนะนำตัวพร้อมชื่อและบริษัทได้ครับ",
         placeholder: "พิมพ์คำถามของคุณ...",
         send: "ส่ง",
         errorMessage: "ขออภัยครับ เกิดข้อผิดพลาด กรุณาลองใหม่อีกครั้ง 😅",
-        hint: "สอบถามเรื่องประสบการณ์ ทักษะ และผลงานของบอสได้ที่นี่",
-        privacyNote: "ข้อความและข้อมูลติดต่อที่คุณกรอกจะถูกเก็บเพื่อให้บอสติดต่อกลับเท่านั้น"
+        hint: "สอบถามเรื่องประสบการณ์ ทักษะ และผลงานของพรพลได้ที่นี่",
+        privacyNote: "ข้อความและข้อมูลติดต่อที่คุณกรอกจะถูกเก็บเพื่อให้พรพลติดต่อกลับเท่านั้น"
     },
     a11y: {
         skipToMain: "ข้ามไปยังเนื้อหาหลัก",
@@ -63,7 +63,7 @@ export const th = {
         portfolioFallback: "ชมผลงานคลินิกความงามใน Portfolio"
     },
     contact: {
-        title: "ฝากข้อความให้บอสติดต่อกลับ",
+        title: "ฝากข้อความให้พรพลติดต่อกลับ",
         name: "ชื่อ",
         company: "บริษัท",
         role: "ตำแหน่ง",
@@ -72,17 +72,17 @@ export const th = {
         message: "ข้อความ",
         submit: "ส่งข้อความ",
         submitting: "กำลังส่ง...",
-        success: "ส่งข้อความเรียบร้อยแล้ว บอสจะติดต่อกลับครับ",
+        success: "ส่งข้อความเรียบร้อยแล้ว พรพลจะติดต่อกลับครับ",
         error: "ส่งข้อความไม่สำเร็จ กรุณาลองอีกครั้ง",
         contactRequired: "กรุณากรอกอีเมลหรือเบอร์โทรศัพท์อย่างน้อยหนึ่งช่อง",
         consentNote: "การส่งแบบฟอร์มนี้ถือว่าคุณยินยอมให้ใช้ข้อมูลเพื่อการติดต่อกลับตาม PDPA",
-        privacyNote: "ข้อความและข้อมูลติดต่อที่คุณกรอกจะถูกเก็บเพื่อให้บอสติดต่อกลับเท่านั้น"
+        privacyNote: "ข้อความและข้อมูลติดต่อที่คุณกรอกจะถูกเก็บเพื่อให้พรพลติดต่อกลับเท่านั้น"
     },
     hero: {
         available: "Available for Work",
         name: "พรพล ธนสุวรรณธาร",
         role: "Product Owner · Business Systems & AI",
-        desc: "สวัสดีครับ ผม บอส ครับ อายุ 32 ปี มีประสบการณ์การทำงานที่หลากหลายและครอบคลุม ทั้งในสายงาน Production จนไปถึง Management และปัจจุบันกำลังศึกษาและพัฒนา Future Skill ด้าน AI Innovation เพื่อนำเทคโนโลยี AI มาลดต้นทุนและเพิ่มการผลิตให้องค์กรครับ",
+        desc: "สวัสดีครับ ผมชื่อพรพล ธนสุวรรณธาร อายุ 32 ปี มีประสบการณ์การทำงานที่หลากหลายและครอบคลุม ทั้งในสายงาน Production จนไปถึง Management และปัจจุบันกำลังศึกษาและพัฒนา Future Skill ด้าน AI Innovation เพื่อนำเทคโนโลยี AI มาลดต้นทุนและเพิ่มการผลิตให้องค์กรครับ",
         viewResume: "ดู Resume",
         viewPortfolio: "ดู Portfolio",
         aiSpecialist: "AI Specialist",
@@ -312,17 +312,17 @@ export const en = {
             home: "Scattered work, made into a system. A Product Owner who builds CRM and ERP systems for businesses, with a background in content and running floor teams.",
             portfolio: "Content work: video, motion graphics and cinematic pieces published on brand channels.",
             gallery: "Photo gallery and behind-the-scenes work.",
-            resume: "I'm Boss. I started in content production, moved into running floor teams, then into building CRM and ERP systems for businesses. Most recently I was Product Owner for the data and sales systems of a corporate-gift business."
+            resume: "I'm Pornpon Thanasuwannatarn. I started in content production, moved into running floor teams, then into building CRM and ERP systems for businesses. Most recently I was Product Owner for the data and sales systems of a corporate-gift business."
         }
     },
     chatbot: {
-        title: "Boss's AI assistant",
-        welcomeMessage: "Hello, I'm Boss's AI assistant. I can help with experience, skills and projects. If you like, share your name and company to introduce yourself.",
+        title: "Pornpon's AI assistant",
+        welcomeMessage: "Hello, I'm Pornpon's AI assistant. I can help with experience, skills and projects. If you like, share your name and company to introduce yourself.",
         placeholder: "Type your question...",
         send: "Send",
         errorMessage: "Sorry, an error occurred. Please try again 😅",
-        hint: "Ask about Boss's experience, skills and projects",
-        privacyNote: "Your message and contact details will be stored only so Boss can get back to you."
+        hint: "Ask about Pornpon's experience, skills and projects",
+        privacyNote: "Your message and contact details will be stored only so Pornpon can get back to you."
     },
     a11y: {
         skipToMain: "Skip to main content",
@@ -353,7 +353,7 @@ export const en = {
         portfolioFallback: "See clinic work in the Portfolio"
     },
     contact: {
-        title: "Leave a message for Boss",
+        title: "Leave a message for Pornpon",
         name: "Name",
         company: "Company",
         role: "Role",
@@ -362,17 +362,17 @@ export const en = {
         message: "Message",
         submit: "Send message",
         submitting: "Sending...",
-        success: "Message sent. Boss will get back to you.",
+        success: "Message sent. Pornpon will get back to you.",
         error: "Could not send your message. Please try again.",
         contactRequired: "Please provide an email address or phone number.",
         consentNote: "By submitting this form, you consent to using your information to contact you under Thailand's PDPA.",
-        privacyNote: "Your message and contact details will be stored only so Boss can get back to you."
+        privacyNote: "Your message and contact details will be stored only so Pornpon can get back to you."
     },
     hero: {
         available: "Available for Work",
         name: "Pornpon Thanasuwannatarn",
         role: "Product Owner · Business Systems & AI",
-        desc: "Hi, I'm Boss, 32 years old. I have diverse experience across Production and Management roles. Currently developing Future Skills in AI Innovation to leverage AI technology for cost reduction and productivity enhancement in organizations.",
+        desc: "Hi, I'm Pornpon Thanasuwannatarn, 32 years old. I have diverse experience across Production and Management roles. Currently developing Future Skills in AI Innovation to leverage AI technology for cost reduction and productivity enhancement in organizations.",
         viewResume: "View Resume",
         viewPortfolio: "View Portfolio",
         aiSpecialist: "AI Specialist",

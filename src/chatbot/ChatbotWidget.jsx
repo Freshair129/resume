@@ -38,11 +38,27 @@ const ChatbotWidget = () => {
 
     // Invite once: appear after the visitor has had a moment with the page,
     // disappear on its own, and never come back once dismissed or the chat was opened.
+    // On phones the first screen ends in the hero call-to-action buttons, right where
+    // the bubble sits, so there it waits until the visitor has scrolled past that screen.
     useEffect(() => {
         if (isOpen || readDismissed()) return undefined;
-        const showTimer = setTimeout(() => setShowHint(true), HINT_SHOW_AFTER_MS);
-        const hideTimer = setTimeout(() => setShowHint(false), HINT_SHOW_AFTER_MS + HINT_AUTO_HIDE_MS);
+        let showTimer;
+        let hideTimer;
+        const start = () => {
+            showTimer = setTimeout(() => setShowHint(true), HINT_SHOW_AFTER_MS);
+            hideTimer = setTimeout(() => setShowHint(false), HINT_SHOW_AFTER_MS + HINT_AUTO_HIDE_MS);
+        };
+        const narrow = window.matchMedia?.('(max-width: 767.98px)').matches;
+        const pastFirstScreen = () => window.scrollY > window.innerHeight;
+        const onScroll = () => {
+            if (!pastFirstScreen()) return;
+            window.removeEventListener('scroll', onScroll);
+            start();
+        };
+        if (narrow && !pastFirstScreen()) window.addEventListener('scroll', onScroll, { passive: true });
+        else start();
         return () => {
+            window.removeEventListener('scroll', onScroll);
             clearTimeout(showTimer);
             clearTimeout(hideTimer);
         };

@@ -15,7 +15,7 @@ export const profile = {
     headline: 'งานกระจัดกระจาย ผมจัดให้เป็นระบบ',
     headlineLines: ['งานกระจัดกระจาย', 'ผมจัดให้เป็นระบบ'],
     intro:
-      'ผมคือบอส เริ่มจากงานผลิตคอนเทนต์ ขยับมาคุมทีมหน้างาน แล้วมาสร้างระบบ CRM และ ERP ให้ธุรกิจ ล่าสุดเป็น Product Owner ดูแลระบบข้อมูลและงานขายของธุรกิจของขวัญองค์กร',
+      'ผมชื่อพรพล ธนสุวรรณธาร เริ่มจากงานผลิตคอนเทนต์ ขยับมาคุมทีมหน้างาน แล้วมาสร้างระบบ CRM และ ERP ให้ธุรกิจ ล่าสุดเป็น Product Owner ดูแลระบบข้อมูลและงานขายของธุรกิจของขวัญองค์กร',
     stats: [
       { value: '4+', unit: 'ปี', label: 'ผลิตและประสานงานคอนเทนต์' },
       { value: '60+', unit: 'คน', label: 'ทีมที่เคยบริหารโดยตรง' },
@@ -27,7 +27,7 @@ export const profile = {
     headline: 'Scattered work. Made into a system.',
     headlineLines: ['Scattered work.', 'Made into a system.'],
     intro:
-      "I'm Boss. I started in content production, moved into running floor teams, then into building CRM and ERP systems for businesses. Most recently I was Product Owner for the data and sales systems of a corporate-gift business.",
+      "I'm Pornpon Thanasuwannatarn. I started in content production, moved into running floor teams, then into building CRM and ERP systems for businesses. Most recently I was Product Owner for the data and sales systems of a corporate-gift business.",
     stats: [
       { value: '4+', unit: 'yrs', label: 'producing & coordinating content' },
       { value: '60+', unit: 'people', label: 'managed directly' },

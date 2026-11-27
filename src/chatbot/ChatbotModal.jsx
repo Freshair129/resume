@@ -49,7 +49,7 @@ const ChatbotModal = ({ onClose, messages, isLoading, onSendMessage }) => {
                         <Bot size={24} />
                     </div>
                     <div>
-                        <h2 id="chatbot-title" className="font-bold text-lg">{t.chatbot?.title || 'ผู้ช่วย AI ของบอส'}</h2>
+                        <h2 id="chatbot-title" className="font-bold text-lg">{t.chatbot?.title || 'ผู้ช่วย AI ของพรพล'}</h2>
                     </div>
                 </div>
                 <div className="flex items-center gap-2">

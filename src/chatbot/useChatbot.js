@@ -36,7 +36,7 @@ export function useChatbot() {
             setMessages([{
                 id: Date.now(),
                 role: 'bot',
-                content: t.chatbot?.welcomeMessage || 'สวัสดีครับ ผมคือผู้ช่วย AI ของบอส ช่วยตอบคำถามเรื่องประสบการณ์ ทักษะ และผลงานได้ครับ'
+                content: t.chatbot?.welcomeMessage || 'สวัสดีครับ ผมคือผู้ช่วย AI ของพรพล ช่วยตอบคำถามเรื่องประสบการณ์ ทักษะ และผลงานได้ครับ'
             }]);
         }
     }, [messages.length, t.chatbot]);
