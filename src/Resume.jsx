@@ -122,7 +122,7 @@ const Resume = () => {
                                 rel={variant.downloadFile.startsWith('http') ? "noopener noreferrer" : undefined}
                                 className="flex-1 bg-[#1f6b52] hover:bg-[#175543] text-[#ffffff] px-3 py-2 rounded-lg text-sm font-bold flex items-center justify-center gap-2 transition-colors shadow-lg shadow-[#1e3a8a80] cursor-pointer"
                             >
-                                <FileText size={16} /> {variant.downloadFile.includes('export?format=pdf') ? 'Download PDF' : 'DOCX'}
+                                <FileText size={16} /> {/\.pdf$|export\?format=pdf/.test(variant.downloadFile) ? 'Download PDF' : 'DOCX'}
                             </motion.a>
                             {variant.viewFile && (
                                 <motion.a

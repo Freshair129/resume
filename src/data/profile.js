@@ -4,7 +4,7 @@
 import { resumeVariants } from './resumeVariants';
 
 // Switched from 'content-coordinator' on 2026-11-26, when the Product Owner role at
-// Therabis was added. Setting it back restores the earlier resume variant; the home
+// Terabiz was added. Setting it back restores the earlier resume variant; the home
 // page copy below would then need the matching headline.
 export const SITE_VARIANT = 'product-owner';
 export const siteVariant = resumeVariants[SITE_VARIANT];

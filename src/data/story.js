@@ -72,7 +72,7 @@ export const story = {
           body:
             'ในฐานะ Product Owner ของ SmartGift ผมสร้าง pipeline ดึงใบราคา แคตตาล็อก และข้อมูลจาก FlowAccount เข้าฐานข้อมูลกลางที่ตรวจย้อนกลับได้ ย้ายงานขายเข้ามาทำบนระบบ ต่อฐานความรู้เข้ากับ LINE Chatbot ของบริษัท และเตรียมข้อมูลให้ฝ่ายบัญชีกระทบยอด',
           note: 'ส่งมอบให้ทีม in-house เมื่อครบสัญญา 3 เดือน โมดูลจัดซื้อวางโครงไว้แล้ว แต่ยังไม่ได้อบรมผู้ใช้',
-          places: ['Therabis Co., Ltd.'],
+          places: ['Terabiz'],
         },
       ],
     },
@@ -94,7 +94,7 @@ export const story = {
           where: 'V School Food Institute',
           state: 'live',
           body:
-            'ระบบหลังบ้านของโรงเรียนสอนทำอาหาร รวมแชตลูกค้า การขายหน้าร้าน สต็อกวัตถุดิบ และการจัดซื้อไว้ในที่เดียว',
+            'Zuri คือระบบ ERP ที่ผมพัฒนาเอง ที่นี่ปรับมาเป็นระบบหลังบ้านของโรงเรียนสอนทำอาหาร รวมแชตลูกค้า การขายหน้าร้าน สต็อกวัตถุดิบ และการจัดซื้อไว้ในที่เดียว',
           parts: [
             { label: 'Unified Inbox รวมแชต Meta และ LINE', state: 'live' },
             { label: 'รายงาน KPI การตอบแชตของแอดมิน ประเมินด้วย AI', state: 'live' },
@@ -111,10 +111,10 @@ export const story = {
         {
           id: 'smartgift',
           title: 'ระบบข้อมูลและงานขายของ SmartGift',
-          where: 'Therabis Co., Ltd.',
+          where: 'Terabiz',
           state: 'built',
           body:
-            'รวมเอกสารธุรกิจที่กระจายอยู่ใน Excel, PDF และ Google Drive ให้เป็นฐานข้อมูลเดียวที่ตรวจย้อนกลับได้ แล้วต่อออกไปยังงานขาย แดชบอร์ดผู้บริหาร และแชตบอต',
+            'ปรับ Zuri ให้เข้ากับ workflow ของ SmartGift รวมเอกสารธุรกิจที่กระจายอยู่ใน Excel, PDF และ Google Drive ให้เป็นฐานข้อมูลเดียวที่ตรวจย้อนกลับได้ แล้วต่อออกไปยังงานขาย แดชบอร์ดผู้บริหาร และแชตบอต',
           flow: {
             sources: ['ใบราคา', 'แคตตาล็อก', 'FlowAccount', 'Google Drive'],
             core: 'Pipeline และ Source of Truth',
@@ -323,7 +323,7 @@ export const story = {
           body:
             "As Product Owner for SmartGift I built the pipeline that pulls price sheets, catalogues and FlowAccount exports into one auditable database, moved the sales process onto the system, connected the knowledge base to the company's LINE chatbot, and prepared data for accounting to reconcile.",
           note: 'Handed over to the in-house team at the end of a three-month contract. Purchasing was scaffolded; user training had not started.',
-          places: ['Therabis Co., Ltd.'],
+          places: ['Terabiz'],
         },
       ],
     },
@@ -345,7 +345,7 @@ export const story = {
           where: 'V School Food Institute',
           state: 'live',
           body:
-            'The back office of a cooking school: customer chat, point of sale, ingredient stock and purchasing in one place.',
+            'Zuri is the ERP I built myself. Here it became the back office of a cooking school: customer chat, point of sale, ingredient stock and purchasing in one place.',
           parts: [
             { label: 'Unified inbox for Meta and LINE chats', state: 'live' },
             { label: 'Admin chat KPI reports, reviewed by AI', state: 'live' },
@@ -362,10 +362,10 @@ export const story = {
         {
           id: 'smartgift',
           title: 'SmartGift data and sales system',
-          where: 'Therabis Co., Ltd.',
+          where: 'Terabiz',
           state: 'built',
           body:
-            'Business documents scattered across Excel, PDF and Google Drive, brought into one auditable database, then connected to sales, an executive dashboard and a chatbot.',
+            'Zuri adapted to the SmartGift workflow: business documents scattered across Excel, PDF and Google Drive, brought into one auditable database, then connected to sales, an executive dashboard and a chatbot.',
           flow: {
             sources: ['Price sheets', 'Catalogues', 'FlowAccount', 'Google Drive'],
             core: 'Pipeline and source of truth',

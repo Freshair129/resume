@@ -9,7 +9,7 @@ export const resumeContext = {
     siteUrl: "https://resume-ecru-five-15.vercel.app",
     role: "Product Owner · Business Systems & AI",
     experience: [
-        { title: "Product Owner", company: "Therabis Co., Ltd. (SmartGift)", period: "2026 (3-month contract)", type: "Contract" },
+        { title: "Product Owner", company: "Terabiz (SmartGift)", period: "Aug - Oct 2026 (3-month contract)", type: "Contract" },
         { title: "Assistant Marketing Manager", company: "V School Food Institute", period: "Jan - Mar 2026", type: "Full-Time" },
         { title: "Deputy Manager", company: "Hospital Feel Good Club", period: "2024 - 2025", type: "Full-Time" },
         { title: "Operations Manager", company: "Joe Luxury Car Service (Family Business)", period: "2024", type: "Full-Time" },
@@ -34,13 +34,13 @@ export const resumeContext = {
     caseStudies: [
         {
             title: "SmartGift data and sales system",
-            client: "Therabis Co., Ltd.",
+            client: "Terabiz",
             summary: "As Product Owner, built the pipeline that brings price sheets, catalogues and FlowAccount exports into one auditable database, moved sales onto the system, connected the knowledge base to the company's LINE chatbot, and prepared data for accounting to reconcile. Handed over to the in-house team at the end of a three-month contract; purchasing was scaffolded and user training had not started.",
         },
         {
-            title: "Zuri AI MarTech Ecosystem",
+            title: "Zuri at V School",
             client: "V School Food Institute",
-            summary: "A unified inbox for Meta and LINE, with AI admin KPI assessment and an executive dashboard.",
+            summary: "Zuri is the ERP Pornpon built himself; its core business logic is adapted to each business. At V School it became the back office with an AI MarTech module: a unified inbox for Meta and LINE, AI admin KPI assessment, an executive dashboard, ingredient stock and purchasing. For SmartGift the same core was adapted, with the AI MarTech module only scaffolded.",
         },
         {
             title: "V School CRM v2",

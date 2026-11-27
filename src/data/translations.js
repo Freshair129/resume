@@ -101,8 +101,8 @@ export const th = {
         timeline: [
             {
                 title: "Product Owner",
-                company: "Therabis Co., Ltd. (SmartGift)",
-                period: "2026 (สัญญา 3 เดือน)",
+                company: "Terabiz (SmartGift)",
+                period: "ส.ค. - ต.ค. 2026 (สัญญา 3 เดือน)",
                 type: "Contract",
                 desc: "ดูแลผลิตภัณฑ์และการนำระบบธุรกิจเข้าใช้กับธุรกิจของขวัญองค์กร สร้าง data pipeline รวมเอกสารธุรกิจเป็นฐานข้อมูลกลาง ย้ายงานขายเข้ามาทำบนระบบ ต่อฐานความรู้กับ LINE Chatbot และเตรียมข้อมูลให้ฝ่ายบัญชีกระทบยอด ส่งมอบให้ทีม in-house เมื่อครบสัญญา"
             },
@@ -111,7 +111,7 @@ export const th = {
                 company: "V School Food Institute",
                 period: "ม.ค. - มี.ค. 2026",
                 type: "Full-Time",
-                desc: "วางแผนกลยุทธ์การตลาด บริหารทีมและ Content CI, สร้างระบบ Zuri: AI MarTech Infrastructure ที่มีฟีเจอร์เด่นอย่าง AI KPI Assessment ประเมินประสิทธิภาพแอดมิน, Customer Insights & Journey และการสร้าง/เทรนโมเดล AI เพื่อตอบแชทลูกค้าโดยเฉพาะ"
+                desc: "วางแผนกลยุทธ์การตลาด บริหารทีมและ Content CI, นำ Zuri ระบบ ERP ที่พัฒนาเองมาปรับใช้เป็นระบบหลังบ้าน พร้อมโมดูล AI MarTech ที่มีฟีเจอร์เด่นอย่าง AI KPI Assessment ประเมินประสิทธิภาพแอดมิน, Customer Insights & Journey และการสร้าง/เทรนโมเดล AI เพื่อตอบแชทลูกค้าโดยเฉพาะ"
             },
             {
                 title: "รองผู้จัดการ",
@@ -214,8 +214,8 @@ export const th = {
         experience: {
             therabis: {
                 title: "Product Owner",
-                company: "Therabis Co., Ltd. (SmartGift)",
-                period: "2026 (สัญญา 3 เดือน)",
+                company: "Terabiz (SmartGift)",
+                period: "ส.ค. - ต.ค. 2026 (สัญญา 3 เดือน)",
                 responsibility1: "ดูแลผลิตภัณฑ์และการนำระบบธุรกิจ (ERP) เข้าใช้กับธุรกิจของขวัญองค์กร ทำงานคู่กับนักพัฒนา 1 คน โดยรับผิดชอบข้อมูล ระบบหลังบ้าน และโครงสร้างพื้นฐานเอง",
                 responsibility2: "สร้าง data pipeline รวมใบราคา แคตตาล็อก และข้อมูลจาก FlowAccount เป็นฐานข้อมูลกลางที่ตรวจย้อนกลับได้ และสอนทีมย้ายข้อมูลจากระบบเดิม",
                 responsibility3: "ย้ายงานขายเข้ามาทำบนระบบ ต่อฐานความรู้เข้ากับ LINE Chatbot ของบริษัท และเตรียมข้อมูลให้ฝ่ายบัญชีกระทบยอด",
@@ -226,7 +226,7 @@ export const th = {
                 company: "V School Food Institute",
                 period: "ม.ค. - มี.ค. 2026",
                 responsibility1: "วางแผนกลยุทธ์ Marcom และบริหารจัดการทีม Marketing ภาพรวม",
-                responsibility2: "ออกแบบและสร้างระบบ Zuri: AI MarTech Ecosystem (Multi-Tenant) พร้อมฟีเจอร์ AI KPI Assessment สำหรับประเมินการทำงานแอดมิน",
+                responsibility2: "นำ Zuri ระบบ ERP ที่พัฒนาเองมาปรับใช้เป็นระบบหลังบ้านของโรงเรียน พร้อมโมดูล AI MarTech และ AI KPI Assessment สำหรับประเมินการทำงานแอดมิน",
                 responsibility3: "พัฒนา Customer Insight & Smart Journey Mapping และการเทรน AI เพื่อตอบแชทลูกค้าอัตโนมัติ",
                 responsibility4: "ดูแลมาตรฐาน Brand CI, ผลักดันโปรเจกต์สำคัญ และจัดทำ Dashboard รายงานต่อผู้บริหาร",
                 responsibility5: "ออกแบบโมดูลสต็อกวัตถุดิบที่ตัดตามสูตรของแต่ละคอร์ส และวงจรจัดซื้อจากใบสั่งซื้อถึงรับของ ในระบบเดียวกัน"
@@ -391,8 +391,8 @@ export const en = {
         timeline: [
             {
                 title: "Product Owner",
-                company: "Therabis Co., Ltd. (SmartGift)",
-                period: "2026 (3-month contract)",
+                company: "Terabiz (SmartGift)",
+                period: "Aug - Oct 2026 (3-month contract)",
                 type: "Contract",
                 desc: "Owned the product and the rollout of business systems for a corporate-gift business. Built the data pipeline that turns business documents into one database, moved sales onto the system, connected the knowledge base to the LINE chatbot, and prepared data for accounting to reconcile. Handed over to the in-house team at the end of the contract."
             },
@@ -401,7 +401,7 @@ export const en = {
                 company: "V School Food Institute",
                 period: "Jan - Mar 2026",
                 type: "Full-Time",
-                desc: "Planned marketing strategies and managed the marketing team. Started building the Zuri CRM system to improve customer relationship management."
+                desc: "Planned marketing strategies and managed the marketing team. Adapted Zuri, the ERP I built myself, as the school's back office, with an AI MarTech module."
             },
             {
                 title: "Deputy Manager",
@@ -504,8 +504,8 @@ export const en = {
         experience: {
             therabis: {
                 title: "Product Owner",
-                company: "Therabis Co., Ltd. (SmartGift)",
-                period: "2026 (3-month contract)",
+                company: "Terabiz (SmartGift)",
+                period: "Aug - Oct 2026 (3-month contract)",
                 responsibility1: "Owned the product and the rollout of business systems (ERP) for a corporate-gift business, working with one developer and handling data, back end and infrastructure myself.",
                 responsibility2: "Built the data pipeline that brings price sheets, catalogues and FlowAccount exports into one auditable database, and taught the team to migrate data from the old system.",
                 responsibility3: "Moved the sales process onto the system, connected the knowledge base to the company's LINE chatbot, and prepared data for accounting to reconcile.",
@@ -516,7 +516,7 @@ export const en = {
                 company: "V School Food Institute",
                 period: "Jan - Mar 2026",
                 responsibility1: "Planned marketing strategies and managed the marketing team.",
-                responsibility2: "Started building the Zuri CRM system for customer relationship management.",
+                responsibility2: "Adapted Zuri, the ERP I built myself, as the school's back office, with an AI MarTech module and AI KPI assessment for admins.",
                 responsibility3: "Coordinated between marketing and operations departments to drive brand growth.",
                 responsibility4: "Designed recipe-based ingredient stock and purchase-order-to-goods-receipt purchasing in the same system."
             },

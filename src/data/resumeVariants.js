@@ -59,6 +59,9 @@ const defaultOrder = [
 const DOC_ID = '1AfEhI64KNyYb7OiUyVC2792yKf29f9ch';
 export const RESUME_DOC_VIEW = `https://docs.google.com/document/d/${DOC_ID}/preview`;
 export const RESUME_DOC_PDF = `https://docs.google.com/document/d/${DOC_ID}/export?format=pdf`;
+// Current resume (ERP / business systems focus). Source HTML lives outside the repo;
+// replace this file to update the download.
+export const RESUME_PDF = '/resume/Pornpon-Thanasuwannatarn-Resume-ERP.pdf';
 
 export const resumeVariants = {
   default: {
@@ -71,12 +74,12 @@ export const resumeVariants = {
     aboutOverride: null,
     emphasisKeys: []
   },
-  // Site default since 2026-11. No downloadable file yet: the page itself prints to PDF,
-  // and the Google Doc above still holds the content-coordinator version.
+  // Site default since 2026-11. Downloads the current ERP resume; the Google Doc above
+  // still holds the older content-coordinator version.
   'product-owner': {
     label: 'Product Owner',
     roleName: 'Product Owner and business systems roles',
-    downloadFile: null,
+    downloadFile: RESUME_PDF,
     viewFile: null,
     experienceOrder: defaultOrder,
     titleOverride: {
@@ -84,8 +87,8 @@ export const resumeVariants = {
       th: 'Product Owner · Business Systems & AI'
     },
     aboutOverride: {
-      en: 'Product Owner who came up through content production and floor operations, and now builds CRM and ERP systems for businesses: at V School Food Institute and, most recently, for the SmartGift business at Therabis. I work from real documents and data to find requirements, structure data so every figure can be traced, write specifications a developer can build from, and use AI tools in daily work.',
-      th: 'Product Owner ที่เติบโตมาจากงานผลิตคอนเทนต์และงานบริหารหน้างาน ปัจจุบันสร้างระบบ CRM และ ERP ให้ธุรกิจ ทั้งที่ V School Food Institute และล่าสุดกับธุรกิจ SmartGift ของ Therabis ถนัดไล่ความต้องการจากเอกสารและข้อมูลจริง วางโครงสร้างข้อมูลให้ตรวจย้อนกลับได้ เขียนสเปกส่งต่อให้นักพัฒนา และใช้ AI ในงานประจำวัน'
+      en: 'Product Owner who came up through content production and floor operations, and now builds CRM and ERP systems for businesses: at V School Food Institute and, most recently, for the SmartGift business at Terabiz. I work from real documents and data to find requirements, structure data so every figure can be traced, write specifications a developer can build from, and use AI tools in daily work.',
+      th: 'Product Owner ที่เติบโตมาจากงานผลิตคอนเทนต์และงานบริหารหน้างาน ปัจจุบันสร้างระบบ CRM และ ERP ให้ธุรกิจ ทั้งที่ V School Food Institute และล่าสุดกับธุรกิจ SmartGift ของ Terabiz ถนัดไล่ความต้องการจากเอกสารและข้อมูลจริง วางโครงสร้างข้อมูลให้ตรวจย้อนกลับได้ เขียนสเปกส่งต่อให้นักพัฒนา และใช้ AI ในงานประจำวัน'
     },
     emphasisKeys: ['therabis', 'vSchool', 'deputyManager']
   },
