@@ -1,5 +1,6 @@
-import { useEffect, useMemo, useRef } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
+import { Menu, X } from 'lucide-react';
 import { useLanguage } from '../LanguageContext';
 import ContactForm from '../ContactForm';
 import { trackEvent } from '../lib/track';
@@ -91,6 +92,31 @@ const Home = () => {
   const rootRef = useRef(null);
   const canvasRef = useRef(null);
   const headerRef = useRef(null);
+  const menuButtonRef = useRef(null);
+  const [menuOpen, setMenuOpen] = useState(false);
+
+  useEffect(() => {
+    if (!menuOpen) return undefined;
+    const onKey = (event) => {
+      if (event.key === 'Escape') {
+        setMenuOpen(false);
+        menuButtonRef.current?.focus();
+      }
+    };
+    const onPointer = (event) => {
+      if (!headerRef.current?.contains(event.target)) setMenuOpen(false);
+    };
+    const wide = window.matchMedia('(min-width: 1000px)');
+    const onWide = () => wide.matches && setMenuOpen(false);
+    document.addEventListener('keydown', onKey);
+    document.addEventListener('pointerdown', onPointer);
+    wide.addEventListener('change', onWide);
+    return () => {
+      document.removeEventListener('keydown', onKey);
+      document.removeEventListener('pointerdown', onPointer);
+      wide.removeEventListener('change', onWide);
+    };
+  }, [menuOpen]);
 
   useEffect(() => {
     const root = rootRef.current;
@@ -124,15 +150,26 @@ const Home = () => {
           <Mark />
           <span>{t.resume.name}</span>
         </a>
-        <nav className="hm-nav" aria-label={s.navLabel}>
+        <nav id="hm-nav" className="hm-nav" aria-label={s.navLabel} data-open={menuOpen || undefined}>
           {s.nav.map((item) => (
-            <a key={item.id} href={`#${item.id}`} data-chapter={item.id}>{item.label}</a>
+            <a key={item.id} href={`#${item.id}`} data-chapter={item.id} onClick={() => setMenuOpen(false)}>{item.label}</a>
           ))}
         </nav>
         <div className="hm-lang" role="group" aria-label={s.langLabel}>
           <button type="button" aria-pressed={language === 'th'} onClick={() => setLanguage('th')}>ไทย</button>
           <button type="button" aria-pressed={language === 'en'} onClick={() => setLanguage('en')}>EN</button>
         </div>
+        <button
+          ref={menuButtonRef}
+          type="button"
+          className="hm-menu-btn"
+          aria-controls="hm-nav"
+          aria-expanded={menuOpen}
+          aria-label={menuOpen ? t.a11y.closeMenu : t.a11y.openMenu}
+          onClick={() => setMenuOpen((open) => !open)}
+        >
+          {menuOpen ? <X size={22} aria-hidden="true" /> : <Menu size={22} aria-hidden="true" />}
+        </button>
         <i className="hm-prog" aria-hidden="true" />
       </header>
 
