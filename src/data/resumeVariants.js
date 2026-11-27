@@ -59,7 +59,7 @@ const defaultOrder = [
 const DOC_ID = '1AfEhI64KNyYb7OiUyVC2792yKf29f9ch';
 export const RESUME_DOC_VIEW = `https://docs.google.com/document/d/${DOC_ID}/preview`;
 export const RESUME_DOC_PDF = `https://docs.google.com/document/d/${DOC_ID}/export?format=pdf`;
-// Current resume (ERP / business systems focus). Source HTML lives outside the repo;
+// Current resume (ERP / business systems focus, v3, 2 pages). Source HTML lives outside the repo;
 // replace this file to update the download.
 export const RESUME_PDF = '/resume/Pornpon-Thanasuwannatarn-Resume-ERP.pdf';
 

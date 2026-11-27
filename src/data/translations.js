@@ -406,7 +406,7 @@ export const en = {
             {
                 title: "Deputy Manager",
                 company: "Hospital Feel Good Club",
-                period: "2024 - 2025",
+                period: "2024 - Dec 2025",
                 type: "Full-Time",
                 desc: "Started as freelance Host/PR (Fri-Sat) during final year at Saint Thonglor → Quit to go full-time → Promoted to Deputy Manager for 6 months → Resigned Dec 2025. Key achievements: crisis management (negotiated with police during inspections), compliance (led monthly drug testing), hands-on CRM."
             },            {
