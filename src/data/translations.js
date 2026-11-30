@@ -109,7 +109,7 @@ export const th = {
             {
                 title: "ผู้ช่วยผู้จัดการฝ่ายการตลาด",
                 company: "V School Food Institute",
-                period: "ม.ค. - มี.ค. 2026",
+                period: "ม.ค. - เม.ย. 2026",
                 type: "Full-Time",
                 desc: "วางแผนกลยุทธ์การตลาด บริหารทีมและ Content CI, นำ Zuri ระบบ ERP ที่พัฒนาเองมาปรับใช้เป็นระบบหลังบ้าน พร้อมโมดูล AI MarTech ที่มีฟีเจอร์เด่นอย่าง AI KPI Assessment ประเมินประสิทธิภาพแอดมิน, Customer Insights & Journey และการสร้าง/เทรนโมเดล AI เพื่อตอบแชทลูกค้าโดยเฉพาะ"
             },
@@ -224,7 +224,7 @@ export const th = {
             vSchool: {
                 title: "ผู้ช่วยผู้จัดการฝ่ายการตลาด",
                 company: "V School Food Institute",
-                period: "ม.ค. - มี.ค. 2026",
+                period: "ม.ค. - เม.ย. 2026",
                 responsibility1: "วางแผนกลยุทธ์ Marcom และบริหารจัดการทีม Marketing ภาพรวม",
                 responsibility2: "นำ Zuri ระบบ ERP ที่พัฒนาเองมาปรับใช้เป็นระบบหลังบ้านของโรงเรียน พร้อมโมดูล AI MarTech และ AI KPI Assessment สำหรับประเมินการทำงานแอดมิน",
                 responsibility3: "พัฒนา Customer Insight & Smart Journey Mapping และการเทรน AI เพื่อตอบแชทลูกค้าอัตโนมัติ",
@@ -399,7 +399,7 @@ export const en = {
             {
                 title: "Assistant Marketing Manager",
                 company: "V School Food Institute",
-                period: "Jan - Mar 2026",
+                period: "Jan - Apr 2026",
                 type: "Full-Time",
                 desc: "Planned marketing strategies and managed the marketing team. Adapted Zuri, the ERP I built myself, as the school's back office, with an AI MarTech module."
             },
@@ -514,7 +514,7 @@ export const en = {
             vSchool: {
                 title: "Assistant Marketing Manager",
                 company: "V School Food Institute",
-                period: "Jan - Mar 2026",
+                period: "Jan - Apr 2026",
                 responsibility1: "Planned marketing strategies and managed the marketing team.",
                 responsibility2: "Adapted Zuri, the ERP I built myself, as the school's back office, with an AI MarTech module and AI KPI assessment for admins.",
                 responsibility3: "Coordinated between marketing and operations departments to drive brand growth.",

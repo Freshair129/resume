@@ -10,7 +10,7 @@ export const resumeContext = {
     role: "Product Owner · Business Systems & AI",
     experience: [
         { title: "Product Owner", company: "Terabiz (SmartGift)", period: "Aug - Oct 2026 (3-month contract)", type: "Contract" },
-        { title: "Assistant Marketing Manager", company: "V School Food Institute", period: "Jan - Mar 2026", type: "Full-Time" },
+        { title: "Assistant Marketing Manager", company: "V School Food Institute", period: "Jan - Apr 2026", type: "Full-Time" },
         { title: "Host/PR, then Deputy Manager (Jul - Dec 2025)", company: "Hospital Feel Good Club", period: "2024 - Dec 2025", type: "Full-Time" },
         { title: "Operations Manager", company: "Joe Luxury Car Service (Family Business)", period: "2024", type: "Full-Time" },
         { title: "Marketing & Content Creator", company: "Saint Thonglor Clinic", period: "2020 - 2023", type: "Full-Time" },
